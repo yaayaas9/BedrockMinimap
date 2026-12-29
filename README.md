@@ -2,7 +2,7 @@
 
 A minimap and a full world map with waypoints for Bedrock players on a Fabric server with Geyser.
 
-Qualities: Low (31x31), Normal (61x61), Medium (92x92, meant for PS5) and High (122x122).
+Qualities: Low (31x31), Normal (61x61), Medium (82x82, meant for PS5) and High (122x122).
 
 ## Install
 

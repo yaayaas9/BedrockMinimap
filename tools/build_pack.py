@@ -3,7 +3,7 @@ from PIL import Image,ImageDraw
 R='/home/claude/mm/'; P=R+'pack/'; N=61; S=0.1; T=1; B=2   # tile = 10 text units * 0.1 = 1 GUI pixel
 for d in('ui/minimap','textures/minimap','font'): os.makedirs(P+d,exist_ok=True)
 def w(p,o): open(P+p,'w').write(json.dumps(o,indent=1))
-V=[0,16,0]
+V=[0,16,1]
 w('manifest.json',{"format_version":2,"header":{"name":"Bedrock Minimap","description":"Made by Yousef. A minimap and a world map for Geyser servers. Needs the matching server mod.","uuid":"e2d7b9a4-0f0b-4a56-8f0e-6b9b1c3d5a71","version":V,"min_engine_version":[1,21,0]},
  "modules":[{"type":"resources","uuid":"51f6f7a0-9d6e-4a7b-b1a4-0c8f2de97e13","version":V}]})
 f=Image.new('RGBA',(16,16),(0,0,0,0)); fd=ImageDraw.Draw(f); fd.rectangle((0,0,15,15),outline=(30,30,34,255)); fd.rectangle((1,1,14,14),outline=(150,150,156,255)); f.save(P+'textures/minimap/frame.png')
@@ -41,8 +41,9 @@ sq=[{"minimap_data":{"type":"panel","size":[0,0],"bindings":[
  # When the game loses a picture, this simple one shows instead of black
  {"backup":tiles("m1","backup_data","mapb",round(6.1/31,4),0,2)},
  {"sharp":tiles("qH","sharp_data","maph",0.05,0,5)},
- # 92 tiles of two thirds of a GUI pixel. The last third of a pixel is under the frame, and the backup shows through any gaps
- {"middle":tiles("qM","middle_data","mapm",round(2/30,5),0,5)},{"light_under":tiles("qL","light_data","mapl",0.1,0.5,4)},{"light":tiles("qL","light_data","mapl",0.1,0,5)},
+ # 82 tiles of three quarters of a GUI pixel, the last half of one is under the frame. Where a GUI pixel is 4 or 8 real ones
+ # a tile is 3 or 6, so with this small shift no gap between two tiles is ever where a real pixel gets its colour
+ {"middle":tiles("qM","middle_data","mapm",0.075,0.0375,5)},{"light_under":tiles("qL","light_data","mapl",0.1,0.5,4)},{"light":tiles("qL","light_data","mapl",0.1,0,5)},
  {"tiny_under":tiles("qT","tiny_data","mapt",round(6.1/31,4),0.9,4)},{"tiny":tiles("qT","tiny_data","mapt",round(6.1/31,4),0,5)}]
 for i in range(32):
     sq.append({f"arrow_{i:02d}":{"type":"image","texture":f"textures/minimap/arrow_{i:02d}","size":[7,7],"layer":8,"anchor_from":"top_left","anchor_to":"top_left","offset":[W/2-3.5,W/2-3.5],

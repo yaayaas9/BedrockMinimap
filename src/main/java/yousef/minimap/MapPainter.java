@@ -1,5 +1,6 @@
 package yousef.minimap;
 
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -30,16 +31,12 @@ final class MapPainter {
     /** How long the player has to be in the dark before the map shows the cave. A roof or a tree isn't one. */
     private static final int CAVE_TICKS = 40;
 
-    /** On bigger tiles a face has to be smaller, or it covers half the map. */
-    private static final int SMALL_FACE = 8;
-    private static final int MEDIUM_FACE = 12;
     private static final int MOST_FACES = 60;
 
     private record Floor(int tick, short[] tiles) {}
 
     /** Only used on the server thread. The faces are few, and stay for good. */
-    private static final Map<Faces.Face, Faces.Face> SMALL = new IdentityHashMap<>();
-    private static final Map<Faces.Face, Faces.Face> MIDDLE = new IdentityHashMap<>();
+    private static final Map<Quality, Map<Faces.Face, Faces.Face>> FITTING = new EnumMap<>(Quality.class);
 
     private final Map<Long, Floor> floors = new HashMap<>();
     private ServerLevel floorLevel;
@@ -82,33 +79,33 @@ final class MapPainter {
     }
 
     /**
-     * The medium picture's tiles don't fit whole blocks: three tiles are two blocks across, or four or eight further away.
+     * The medium picture's tiles don't fit whole blocks: four tiles are three blocks across, or six or twelve further away.
      * So this takes the land in cells of one or two blocks and mixes them by how much of each lies in a tile.
      */
     private Land between(WorldMap world, ServerPlayer player, int zoom, boolean cave, int tick) {
         int size = Quality.MEDIUM.size;
         int blocks = Math.max(1, zoom / 2);
-        int thirds = zoom == 1 ? 2 : 4; // of a cell, in one tile
+        int quarters = zoom == 1 ? 3 : 6; // of a cell, in one tile
         // Lined up with the world here too
-        int left = Math.floorDiv(player.getBlockX() * 3, thirds * blocks) - size / 2;
-        int top = Math.floorDiv(player.getBlockZ() * 3, thirds * blocks) - size / 2;
-        int west = Math.floorDiv(left * thirds, 3);
-        int north = Math.floorDiv(top * thirds, 3);
-        int side = size * thirds / 3 + 2;
+        int left = Math.floorDiv(player.getBlockX() * 4, quarters * blocks) - size / 2;
+        int top = Math.floorDiv(player.getBlockZ() * 4, quarters * blocks) - size / 2;
+        int west = Math.floorDiv(left * quarters, 4);
+        int north = Math.floorDiv(top * quarters, 4);
+        int side = size * quarters / 4 + 2;
         ServerLevel level = player.level();
         int[] land = cave ? cave(level, west, north, side, blocks, player.getBlockY(), tick) : world.paint(level, west, north, side, side, blocks);
         int[] tiles = new int[size * size];
         for (int row = 0; row < size; row++) {
-            int down = (top + row) * thirds - north * 3;
-            int upper = Math.min(thirds, 3 - down % 3);
+            int down = (top + row) * quarters - north * 4;
+            int upper = Math.min(quarters, 4 - down % 4);
             for (int column = 0; column < size; column++) {
-                int over = (left + column) * thirds - west * 3;
-                int near = Math.min(thirds, 3 - over % 3);
-                int at = down / 3 * side + over / 3;
-                tiles[row * size + column] = mix(land, at, side, near, thirds - near, upper, thirds - upper);
+                int over = (left + column) * quarters - west * 4;
+                int near = Math.min(quarters, 4 - over % 4);
+                int at = down / 4 * side + over / 4;
+                tiles[row * size + column] = mix(land, at, side, near, quarters - near, upper, quarters - upper);
             }
         }
-        return new Land(tiles, left * thirds * blocks / 3.0, top * thirds * blocks / 3.0, 3.0 / (thirds * blocks));
+        return new Land(tiles, left * quarters * blocks / 4.0, top * quarters * blocks / 4.0, 4.0 / (quarters * blocks));
     }
 
     /** Up to two by two cells, each counting as much as the part of it in the tile. Land nobody has seen doesn't count. */
@@ -149,7 +146,7 @@ final class MapPainter {
         Markers markers = new Markers(tiles, size, size, choice.quality());
         // The lowest quality has too few tiles for a face
         boolean heads = choice.miniFaces() && choice.quality() != Quality.LOW;
-        creatures(tiles, size, left, top, scale, player, heads ? markers : null);
+        creatures(tiles, choice.quality(), left, top, scale, player, heads ? markers : null);
         if (choice.points()) {
             for (Waypoints.Point point : points) {
                 if (point.dimension().equals(MapScreen.dimension(player))) {
@@ -172,16 +169,15 @@ final class MapPainter {
                 if (face == null) {
                     markers.friend(x, y, other.getGameProfile().name());
                 } else {
-                    markers.face(x, y, fit(face, size), Markers.WHITE);
+                    markers.face(x, y, fit(face, choice.quality()), Markers.WHITE);
                 }
             }
         }
         return tiles;
     }
 
-    private static Faces.Face fit(Faces.Face face, int size) {
-        return size == Quality.HIGH.size ? face
-            : size == Quality.MEDIUM.size ? MIDDLE.computeIfAbsent(face, f -> f.shrink(MEDIUM_FACE)) : SMALL.computeIfAbsent(face, f -> f.shrink(SMALL_FACE));
+    private static Faces.Face fit(Faces.Face face, Quality quality) {
+        return FITTING.computeIfAbsent(quality, q -> new IdentityHashMap<>()).computeIfAbsent(face, f -> f.shrink(quality.face));
     }
 
     private boolean inCave(ServerLevel level, ServerPlayer player, int tick) {
@@ -229,7 +225,8 @@ final class MapPainter {
         return tiles;
     }
 
-    private static void creatures(int[] tiles, int size, double left, double top, double scale, ServerPlayer viewer, Markers markers) {
+    private static void creatures(int[] tiles, Quality quality, double left, double top, double scale, ServerPlayer viewer, Markers markers) {
+        int size = quality.size;
         double reach = size / scale / 2 + 2;
         AABB area = viewer.getBoundingBox().inflate(reach, 24, reach);
         List<LivingEntity> near = viewer.level().getEntitiesOfClass(LivingEntity.class, area,
@@ -237,12 +234,12 @@ final class MapPainter {
         if (markers != null) {
             near.removeIf(entity -> entity instanceof Player);
             near = Faces.thin(near, viewer, e -> (int) Math.floor((e.getX() - left) * scale), e -> (int) Math.floor((e.getZ() - top) * scale),
-                SMALL_FACE, MOST_FACES);
+                quality.face, MOST_FACES);
         }
         for (LivingEntity entity : near) {
             Faces.Face face = markers == null ? null : Faces.of(entity.getType());
             if (face != null) {
-                markers.face((int) Math.floor((entity.getX() - left) * scale), (int) Math.floor((entity.getZ() - top) * scale), fit(face, size),
+                markers.face((int) Math.floor((entity.getX() - left) * scale), (int) Math.floor((entity.getZ() - top) * scale), fit(face, quality),
                     entity instanceof Enemy ? Markers.RED : Markers.BLACK);
             } else if (!(entity instanceof Player)) {
                 dot(tiles, size, left, top, scale, entity, entity instanceof Enemy ? HOSTILE : CREATURE);

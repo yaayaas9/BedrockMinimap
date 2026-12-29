@@ -461,15 +461,15 @@
       1,
       1
      ],
-     "font_scale_factor": 0.06667,
+     "font_scale_factor": 0.075,
      "text_alignment": "center",
      "layer": 5,
      "$update_string": "geyseropt:mapm:",
      "anchor_from": "top_left",
      "anchor_to": "top_left",
      "offset": [
-      1.933,
-      1.733
+      1.963,
+      1.7
      ],
      "bindings": [
       {

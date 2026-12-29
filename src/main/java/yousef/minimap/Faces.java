@@ -16,6 +16,7 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Base64;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -35,18 +36,25 @@ import net.minecraft.world.entity.LivingEntity;
 final class Faces {
     /** Colours row by row, -1 where nothing is drawn. */
     record Face(int width, int[] colors) {
+        /** How far apart two colours are, squared, for one to count twice. */
+        private static final double STANDS_OUT = 10000;
+
         int height() {
             return colors.length / width;
         }
 
-        /** The same face at most so many tiles wide, for a map with bigger tiles. */
-        Face shrink(int most) {
-            if (width <= most) {
+        /**
+         * The same face for a map with bigger tiles, where eight of its colours have to fit into so many. The further a
+         * colour is from the face's usual one the more it counts, or eyes and mouths would blur away.
+         */
+        Face shrink(int eight) {
+            if (eight >= 8) {
                 return this;
             }
-            int across = most;
-            int down = Math.max(1, Math.round((float) height() * most / width));
+            int across = Math.max(1, Math.round(width * eight / 8f));
+            int down = Math.max(1, Math.round(height() * eight / 8f));
             int[] small = new int[across * down];
+            int usual = usual();
             for (int i = 0; i < small.length; i++) {
                 double left = (double) (i % across) * width / across;
                 double right = (double) (i % across + 1) * width / across;
@@ -56,22 +64,43 @@ final class Faces {
                 double g = 0;
                 double b = 0;
                 double drawn = 0;
+                double all = 0;
                 for (int y = (int) top; y < Math.min(height(), Math.ceil(bottom)); y++) {
                     for (int x = (int) left; x < Math.min(width, Math.ceil(right)); x++) {
                         int color = colors[y * width + x];
                         if (color >= 0) {
                             double share = (Math.min(right, x + 1) - Math.max(left, x)) * (Math.min(bottom, y + 1) - Math.max(top, y));
+                            drawn += share;
+                            share *= 1 + apart(color, usual) / STANDS_OUT;
                             r += (color >> 16 & 255) * share;
                             g += (color >> 8 & 255) * share;
                             b += (color & 255) * share;
-                            drawn += share;
+                            all += share;
                         }
                     }
                 }
                 small[i] = drawn * 2 < (right - left) * (bottom - top) ? -1
-                    : (int) (r / drawn) << 16 | (int) (g / drawn) << 8 | (int) (b / drawn);
+                    : (int) (r / all) << 16 | (int) (g / all) << 8 | (int) (b / all);
             }
             return new Face(across, small);
+        }
+
+        /** The middle one of its colours, for red, green and blue each. */
+        private int usual() {
+            int[] drawn = Arrays.stream(colors).filter(color -> color >= 0).toArray();
+            int usual = 0;
+            for (int shift = 0; shift <= 16; shift += 8) {
+                int part = shift;
+                usual |= Arrays.stream(drawn).map(color -> color >> part & 255).sorted().skip(drawn.length / 2).findFirst().orElse(0) << part;
+            }
+            return usual;
+        }
+
+        private static double apart(int one, int other) {
+            int r = (one >> 16 & 255) - (other >> 16 & 255);
+            int g = (one >> 8 & 255) - (other >> 8 & 255);
+            int b = (one & 255) - (other & 255);
+            return r * r + g * g + b * b;
         }
     }
 
