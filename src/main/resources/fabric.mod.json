@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "bedrock-minimap",
+  "version": "0.18.0",
+  "name": "Bedrock Minimap",
+  "description": "Draws a minimap and a world map for Bedrock players joining through Geyser. Needs the Bedrock Minimap resource pack.",
+  "authors": [
+    "Yousef"
+  ],
+  "license": "GPL-3.0-only",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "yousef.minimap.BedrockMinimap"
+    ]
+  },
+  "mixins": [
+    "bedrock-minimap.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "minecraft": "~26.4",
+    "geyser-fabric": "*",
+    "bedrock-hud-share": ">=1.2.0"
+  },
+  "jars": [
+    {
+      "file": "META-INF/jars/bedrock-hud-share-1.2.0.jar"
+    }
+  ]
+}

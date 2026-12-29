@@ -1,0 +1,36 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = 'yousef'
+base { archivesName = 'BedrockMinimap' }
+
+// Any Geyser-Fabric jar for this Minecraft version, put into libs. Its own libraries are inside it.
+def geyser = fileTree('libs') { include 'Geyser-Fabric*.jar' }
+def geyserLibraries = tasks.register('geyserLibraries', Sync) {
+    from { geyser.files.collect { zipTree(it) } }
+    include 'META-INF/jars/*.jar'
+    into layout.buildDirectory.dir('geyser')
+    doFirst { if (geyser.isEmpty()) throw new GradleException('Put a Geyser-Fabric jar into the libs folder first') }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    compileOnly geyser
+    compileOnly fileTree(layout.buildDirectory.dir('geyser/META-INF/jars')) { builtBy geyserLibraries }
+    compileOnly files('libs/bedrock-hud-share-1.2.0.jar')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-proc:none'
+}
+
+jar {
+    from('LICENSE', 'NOTICE')
+    into('META-INF/jars') { from 'libs/bedrock-hud-share-1.2.0.jar' }
+}

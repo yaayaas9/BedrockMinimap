@@ -1,0 +1,43 @@
+{
+ "namespace": "hud",
+ "root_panel/mob_effects_renderer": {
+  "ignored": true
+ },
+ "root_panel": {
+  "modifications": [
+   {
+    "array_name": "controls",
+    "operation": "insert_back",
+    "value": [
+     {
+      "bedrock_minimap@minimap.place": {
+       "anchor_from": "top_left",
+       "anchor_to": "top_left",
+       "offset": [
+        3,
+        3
+       ],
+       "layer": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "root_panel/chat_stack": {
+  "modifications": [
+   {
+    "array_name": "controls",
+    "operation": "insert_front",
+    "value": [
+     {
+      "minimap_data@minimap.keeper": {}
+     },
+     {
+      "minimap_space@minimap.space": {}
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "Bedrock Minimap",
+  "description": "Made by Yousef. A minimap and a world map for Geyser servers. Needs the matching server mod.",
+  "uuid": "e2d7b9a4-0f0b-4a56-8f0e-6b9b1c3d5a71",
+  "version": [
+   0,
+   16,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   21,
+   0
+  ]
+ },
+ "modules": [
+  {
+   "type": "resources",
+   "uuid": "51f6f7a0-9d6e-4a7b-b1a4-0c8f2de97e13",
+   "version": [
+    0,
+    16,
+    0
+   ]
+  }
+ ]
+}

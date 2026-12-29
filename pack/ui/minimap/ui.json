@@ -1,0 +1,1588 @@
+{
+ "namespace": "minimap",
+ "place": {
+  "type": "stack_panel",
+  "orientation": "horizontal",
+  "size": [
+   "100% - 6px",
+   65
+  ],
+  "controls": [
+   {
+    "minimap_data": {
+     "type": "panel",
+     "size": [
+      0,
+      0
+     ],
+     "bindings": [
+      {
+       "binding_name": "#tip_text",
+       "binding_condition": "always"
+      },
+      {
+       "binding_name": "#tip_text",
+       "binding_name_override": "#preserved_text",
+       "binding_condition": "visibility_changed"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not (#tip_text = #preserved_text) and not ((#tip_text - $update_string) = #tip_text))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "$update_string": "geyseropt:cooldown:"
+    }
+   },
+   {
+    "push": {
+     "type": "panel",
+     "size": [
+      "100% - 65px",
+      1
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xmR') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "map@minimap.minimap": {}
+   }
+  ]
+ },
+ "keeper": {
+  "type": "panel",
+  "size": [
+   0,
+   0
+  ],
+  "bindings": [
+   {
+    "binding_name": "#tip_text",
+    "binding_condition": "always"
+   },
+   {
+    "binding_name": "#tip_text",
+    "binding_name_override": "#preserved_text",
+    "binding_condition": "visibility_changed"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "(not (#tip_text = #preserved_text) and not ((#tip_text - $update_string) = #tip_text))",
+    "target_property_name": "#visible"
+   }
+  ],
+  "$update_string": "geyseropt:cooldown:"
+ },
+ "space": {
+  "type": "panel",
+  "size": [
+   "100%",
+   68
+  ],
+  "bindings": [
+   {
+    "binding_type": "view",
+    "source_property_name": "(not ((#preserved_text - 'xmL') = #preserved_text))",
+    "target_property_name": "#visible",
+    "source_control_name": "minimap_data",
+    "resolve_sibling_scope": true
+   }
+  ]
+ },
+ "minimap": {
+  "type": "panel",
+  "size": [
+   65,
+   65
+  ],
+  "$update_string": "geyseropt:cooldown:",
+  "controls": [
+   {
+    "minimap_data": {
+     "type": "panel",
+     "size": [
+      0,
+      0
+     ],
+     "bindings": [
+      {
+       "binding_name": "#tip_text",
+       "binding_condition": "always"
+      },
+      {
+       "binding_name": "#tip_text",
+       "binding_name_override": "#preserved_text",
+       "binding_condition": "visibility_changed"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not (#tip_text = #preserved_text) and not ((#tip_text - $update_string) = #tip_text))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "square": {
+     "type": "panel",
+     "size": [
+      65,
+      65
+     ],
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xsQ') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ],
+     "controls": [
+      {
+       "under": {
+        "type": "image",
+        "texture": "textures/minimap/background",
+        "size": [
+         61,
+         61
+        ],
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "offset": [
+         2,
+         2
+        ],
+        "layer": 1
+       }
+      },
+      {
+       "over": {
+        "type": "image",
+        "texture": "textures/minimap/frame",
+        "size": [
+         65,
+         65
+        ],
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "offset": [
+         0,
+         0
+        ],
+        "layer": 6
+       }
+      }
+     ]
+    }
+   },
+   {
+    "circle": {
+     "type": "panel",
+     "size": [
+      65,
+      65
+     ],
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xsC') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ],
+     "controls": [
+      {
+       "under": {
+        "type": "image",
+        "texture": "textures/minimap/disc",
+        "size": [
+         65,
+         65
+        ],
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "offset": [
+         0,
+         0
+        ],
+        "layer": 1
+       }
+      },
+      {
+       "over": {
+        "type": "image",
+        "texture": "textures/minimap/ring",
+        "size": [
+         65,
+         65
+        ],
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "offset": [
+         0,
+         0
+        ],
+        "layer": 6
+       }
+      }
+     ]
+    }
+   },
+   {
+    "sharp_data": {
+     "type": "panel",
+     "size": [
+      0,
+      0
+     ],
+     "$update_string": "geyseropt:maph:",
+     "bindings": [
+      {
+       "binding_name": "#tip_text",
+       "binding_condition": "always"
+      },
+      {
+       "binding_name": "#tip_text",
+       "binding_name_override": "#preserved_text",
+       "binding_condition": "visibility_changed"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not (#tip_text = #preserved_text) and not ((#tip_text - $update_string) = #tip_text))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "middle_data": {
+     "type": "panel",
+     "size": [
+      0,
+      0
+     ],
+     "$update_string": "geyseropt:mapm:",
+     "bindings": [
+      {
+       "binding_name": "#tip_text",
+       "binding_condition": "always"
+      },
+      {
+       "binding_name": "#tip_text",
+       "binding_name_override": "#preserved_text",
+       "binding_condition": "visibility_changed"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not (#tip_text = #preserved_text) and not ((#tip_text - $update_string) = #tip_text))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "light_data": {
+     "type": "panel",
+     "size": [
+      0,
+      0
+     ],
+     "$update_string": "geyseropt:mapl:",
+     "bindings": [
+      {
+       "binding_name": "#tip_text",
+       "binding_condition": "always"
+      },
+      {
+       "binding_name": "#tip_text",
+       "binding_name_override": "#preserved_text",
+       "binding_condition": "visibility_changed"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not (#tip_text = #preserved_text) and not ((#tip_text - $update_string) = #tip_text))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "tiny_data": {
+     "type": "panel",
+     "size": [
+      0,
+      0
+     ],
+     "$update_string": "geyseropt:mapt:",
+     "bindings": [
+      {
+       "binding_name": "#tip_text",
+       "binding_condition": "always"
+      },
+      {
+       "binding_name": "#tip_text",
+       "binding_name_override": "#preserved_text",
+       "binding_condition": "visibility_changed"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not (#tip_text = #preserved_text) and not ((#tip_text - $update_string) = #tip_text))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "backup_data": {
+     "type": "panel",
+     "size": [
+      0,
+      0
+     ],
+     "$update_string": "geyseropt:mapb:",
+     "bindings": [
+      {
+       "binding_name": "#tip_text",
+       "binding_condition": "always"
+      },
+      {
+       "binding_name": "#tip_text",
+       "binding_name_override": "#preserved_text",
+       "binding_condition": "visibility_changed"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not (#tip_text = #preserved_text) and not ((#tip_text - $update_string) = #tip_text))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "backup": {
+     "type": "label",
+     "text": "#map",
+     "localize": false,
+     "shadow": false,
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "font_scale_factor": 0.1968,
+     "text_alignment": "center",
+     "layer": 2,
+     "$update_string": "geyseropt:mapb:",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      1.803,
+      1.213
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_control_name": "backup_data",
+       "resolve_sibling_scope": true,
+       "source_property_name": "(#preserved_text - $update_string)",
+       "target_property_name": "#map"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "sharp": {
+     "type": "label",
+     "text": "#map",
+     "localize": false,
+     "shadow": false,
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "font_scale_factor": 0.05,
+     "text_alignment": "center",
+     "layer": 5,
+     "$update_string": "geyseropt:maph:",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      1.95,
+      1.8
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_control_name": "sharp_data",
+       "resolve_sibling_scope": true,
+       "source_property_name": "(#preserved_text - $update_string)",
+       "target_property_name": "#map"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xqH') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "middle": {
+     "type": "label",
+     "text": "#map",
+     "localize": false,
+     "shadow": false,
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "font_scale_factor": 0.06667,
+     "text_alignment": "center",
+     "layer": 5,
+     "$update_string": "geyseropt:mapm:",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      1.933,
+      1.733
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_control_name": "middle_data",
+       "resolve_sibling_scope": true,
+       "source_property_name": "(#preserved_text - $update_string)",
+       "target_property_name": "#map"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xqM') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "light_under": {
+     "type": "label",
+     "text": "#map",
+     "localize": false,
+     "shadow": false,
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "font_scale_factor": 0.1,
+     "text_alignment": "center",
+     "layer": 4,
+     "$update_string": "geyseropt:mapl:",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      2.4,
+      1.6
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_control_name": "light_data",
+       "resolve_sibling_scope": true,
+       "source_property_name": "(#preserved_text - $update_string)",
+       "target_property_name": "#map"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xqL') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "light": {
+     "type": "label",
+     "text": "#map",
+     "localize": false,
+     "shadow": false,
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "font_scale_factor": 0.1,
+     "text_alignment": "center",
+     "layer": 5,
+     "$update_string": "geyseropt:mapl:",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      1.9,
+      1.6
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_control_name": "light_data",
+       "resolve_sibling_scope": true,
+       "source_property_name": "(#preserved_text - $update_string)",
+       "target_property_name": "#map"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xqL') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "tiny_under": {
+     "type": "label",
+     "text": "#map",
+     "localize": false,
+     "shadow": false,
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "font_scale_factor": 0.1968,
+     "text_alignment": "center",
+     "layer": 4,
+     "$update_string": "geyseropt:mapt:",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      2.703,
+      1.213
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_control_name": "tiny_data",
+       "resolve_sibling_scope": true,
+       "source_property_name": "(#preserved_text - $update_string)",
+       "target_property_name": "#map"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xqT') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "tiny": {
+     "type": "label",
+     "text": "#map",
+     "localize": false,
+     "shadow": false,
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "font_scale_factor": 0.1968,
+     "text_alignment": "center",
+     "layer": 5,
+     "$update_string": "geyseropt:mapt:",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      1.803,
+      1.213
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_control_name": "tiny_data",
+       "resolve_sibling_scope": true,
+       "source_property_name": "(#preserved_text - $update_string)",
+       "target_property_name": "#map"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xqT') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_00": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_00",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d00') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_01": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_01",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d01') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_02": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_02",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d02') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_03": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_03",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d03') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_04": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_04",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d04') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_05": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_05",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d05') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_06": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_06",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d06') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_07": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_07",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d07') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_08": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_08",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d08') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_09": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_09",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d09') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_10": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_10",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d10') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_11": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_11",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d11') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_12": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_12",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d12') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_13": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_13",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d13') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_14": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_14",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d14') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_15": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_15",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d15') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_16": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_16",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d16') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_17": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_17",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d17') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_18": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_18",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d18') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_19": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_19",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d19') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_20": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_20",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d20') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_21": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_21",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d21') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_22": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_22",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d22') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_23": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_23",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d23') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_24": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_24",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d24') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_25": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_25",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d25') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_26": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_26",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d26') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_27": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_27",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d27') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_28": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_28",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d28') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_29": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_29",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d29') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_30": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_30",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d30') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "arrow_31": {
+     "type": "image",
+     "texture": "textures/minimap/arrow_31",
+     "size": [
+      7,
+      7
+     ],
+     "layer": 8,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      29.0,
+      29.0
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1d31') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ]
+    }
+   },
+   {
+    "letters": {
+     "type": "panel",
+     "size": [
+      65,
+      65
+     ],
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#preserved_text - 'xm1') = #preserved_text))",
+       "target_property_name": "#visible",
+       "source_control_name": "minimap_data",
+       "resolve_sibling_scope": true
+      }
+     ],
+     "controls": [
+      {
+       "north": {
+        "type": "label",
+        "text": "N",
+        "localize": false,
+        "shadow": true,
+        "color": [
+         1,
+         1,
+         1
+        ],
+        "font_scale_factor": 0.5,
+        "layer": 9,
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle",
+        "offset": [
+         0,
+         1
+        ]
+       }
+      },
+      {
+       "south": {
+        "type": "label",
+        "text": "S",
+        "localize": false,
+        "shadow": true,
+        "color": [
+         1,
+         1,
+         1
+        ],
+        "font_scale_factor": 0.5,
+        "layer": 9,
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle",
+        "offset": [
+         0,
+         59
+        ]
+       }
+      },
+      {
+       "west": {
+        "type": "label",
+        "text": "W",
+        "localize": false,
+        "shadow": true,
+        "color": [
+         1,
+         1,
+         1
+        ],
+        "font_scale_factor": 0.5,
+        "layer": 9,
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "offset": [
+         3,
+         29.5
+        ]
+       }
+      },
+      {
+       "east": {
+        "type": "label",
+        "text": "E",
+        "localize": false,
+        "shadow": true,
+        "color": [
+         1,
+         1,
+         1
+        ],
+        "font_scale_factor": 0.5,
+        "layer": 9,
+        "anchor_from": "top_right",
+        "anchor_to": "top_right",
+        "offset": [
+         -3,
+         29.5
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

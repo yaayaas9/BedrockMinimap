@@ -1,0 +1,3956 @@
+{
+ "namespace": "server_form",
+ "main_screen_content": {
+  "size": [
+   "100%",
+   "100%"
+  ]
+ },
+ "main_screen_content/server_form_factory": {
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "control_ids": {
+   "long_form": "@server_form.bedrock_map_or_form",
+   "custom_form": "@server_form.custom_form"
+  }
+ },
+ "bedrock_map_or_form": {
+  "type": "panel",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "controls": [
+   {
+    "usual_form@server_form.long_form": {
+     "bindings": [
+      {
+       "binding_name": "#title_text"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "((#title_text - 'bmap:') = #title_text)",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bedrock_map@server_form.bedrock_map": {
+     "bindings": [
+      {
+       "binding_name": "#title_text"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#title_text - 'bmap:') = #title_text))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "bedrock_map": {
+  "type": "panel",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "layer": 2,
+  "controls": [
+   {
+    "night": {
+     "type": "image",
+     "texture": "textures/minimap/night",
+     "size": [
+      2000,
+      2000
+     ],
+     "layer": 0
+    }
+   },
+   {
+    "land": {
+     "type": "panel",
+     "size": [
+      416,
+      224
+     ],
+     "anchor_from": "center",
+     "anchor_to": "center",
+     "controls": [
+      {
+       "sharp": {
+        "type": "collection_panel",
+        "size": [
+         416,
+         224
+        ],
+        "layer": 2,
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "collection_name": "form_buttons",
+        "bindings": [
+         {
+          "binding_name": "#title_text"
+         },
+         {
+          "binding_type": "view",
+          "source_property_name": "((#title_text - 'light:') = #title_text)",
+          "target_property_name": "#visible"
+         }
+        ],
+        "controls": [
+         {
+          "p0@server_form.bedrock_map_sharp": {
+           "collection_index": 0,
+           "offset": [
+            0,
+            0
+           ]
+          }
+         },
+         {
+          "p1@server_form.bedrock_map_sharp": {
+           "collection_index": 1,
+           "offset": [
+            32,
+            0
+           ]
+          }
+         },
+         {
+          "p2@server_form.bedrock_map_sharp": {
+           "collection_index": 2,
+           "offset": [
+            64,
+            0
+           ]
+          }
+         },
+         {
+          "p3@server_form.bedrock_map_sharp": {
+           "collection_index": 3,
+           "offset": [
+            96,
+            0
+           ]
+          }
+         },
+         {
+          "p4@server_form.bedrock_map_sharp": {
+           "collection_index": 4,
+           "offset": [
+            128,
+            0
+           ]
+          }
+         },
+         {
+          "p5@server_form.bedrock_map_sharp": {
+           "collection_index": 5,
+           "offset": [
+            160,
+            0
+           ]
+          }
+         },
+         {
+          "p6@server_form.bedrock_map_sharp": {
+           "collection_index": 6,
+           "offset": [
+            192,
+            0
+           ]
+          }
+         },
+         {
+          "p7@server_form.bedrock_map_sharp": {
+           "collection_index": 7,
+           "offset": [
+            224,
+            0
+           ]
+          }
+         },
+         {
+          "p8@server_form.bedrock_map_sharp": {
+           "collection_index": 8,
+           "offset": [
+            256,
+            0
+           ]
+          }
+         },
+         {
+          "p9@server_form.bedrock_map_sharp": {
+           "collection_index": 9,
+           "offset": [
+            288,
+            0
+           ]
+          }
+         },
+         {
+          "p10@server_form.bedrock_map_sharp": {
+           "collection_index": 10,
+           "offset": [
+            320,
+            0
+           ]
+          }
+         },
+         {
+          "p11@server_form.bedrock_map_sharp": {
+           "collection_index": 11,
+           "offset": [
+            352,
+            0
+           ]
+          }
+         },
+         {
+          "p12@server_form.bedrock_map_sharp": {
+           "collection_index": 12,
+           "offset": [
+            384,
+            0
+           ]
+          }
+         },
+         {
+          "p13@server_form.bedrock_map_sharp": {
+           "collection_index": 13,
+           "offset": [
+            0,
+            32
+           ]
+          }
+         },
+         {
+          "p14@server_form.bedrock_map_sharp": {
+           "collection_index": 14,
+           "offset": [
+            32,
+            32
+           ]
+          }
+         },
+         {
+          "p15@server_form.bedrock_map_sharp": {
+           "collection_index": 15,
+           "offset": [
+            64,
+            32
+           ]
+          }
+         },
+         {
+          "p16@server_form.bedrock_map_sharp": {
+           "collection_index": 16,
+           "offset": [
+            96,
+            32
+           ]
+          }
+         },
+         {
+          "p17@server_form.bedrock_map_sharp": {
+           "collection_index": 17,
+           "offset": [
+            128,
+            32
+           ]
+          }
+         },
+         {
+          "p18@server_form.bedrock_map_sharp": {
+           "collection_index": 18,
+           "offset": [
+            160,
+            32
+           ]
+          }
+         },
+         {
+          "p19@server_form.bedrock_map_sharp": {
+           "collection_index": 19,
+           "offset": [
+            192,
+            32
+           ]
+          }
+         },
+         {
+          "p20@server_form.bedrock_map_sharp": {
+           "collection_index": 20,
+           "offset": [
+            224,
+            32
+           ]
+          }
+         },
+         {
+          "p21@server_form.bedrock_map_sharp": {
+           "collection_index": 21,
+           "offset": [
+            256,
+            32
+           ]
+          }
+         },
+         {
+          "p22@server_form.bedrock_map_sharp": {
+           "collection_index": 22,
+           "offset": [
+            288,
+            32
+           ]
+          }
+         },
+         {
+          "p23@server_form.bedrock_map_sharp": {
+           "collection_index": 23,
+           "offset": [
+            320,
+            32
+           ]
+          }
+         },
+         {
+          "p24@server_form.bedrock_map_sharp": {
+           "collection_index": 24,
+           "offset": [
+            352,
+            32
+           ]
+          }
+         },
+         {
+          "p25@server_form.bedrock_map_sharp": {
+           "collection_index": 25,
+           "offset": [
+            384,
+            32
+           ]
+          }
+         },
+         {
+          "p26@server_form.bedrock_map_sharp": {
+           "collection_index": 26,
+           "offset": [
+            0,
+            64
+           ]
+          }
+         },
+         {
+          "p27@server_form.bedrock_map_sharp": {
+           "collection_index": 27,
+           "offset": [
+            32,
+            64
+           ]
+          }
+         },
+         {
+          "p28@server_form.bedrock_map_sharp": {
+           "collection_index": 28,
+           "offset": [
+            64,
+            64
+           ]
+          }
+         },
+         {
+          "p29@server_form.bedrock_map_sharp": {
+           "collection_index": 29,
+           "offset": [
+            96,
+            64
+           ]
+          }
+         },
+         {
+          "p30@server_form.bedrock_map_sharp": {
+           "collection_index": 30,
+           "offset": [
+            128,
+            64
+           ]
+          }
+         },
+         {
+          "p31@server_form.bedrock_map_sharp": {
+           "collection_index": 31,
+           "offset": [
+            160,
+            64
+           ]
+          }
+         },
+         {
+          "p32@server_form.bedrock_map_sharp": {
+           "collection_index": 32,
+           "offset": [
+            192,
+            64
+           ]
+          }
+         },
+         {
+          "p33@server_form.bedrock_map_sharp": {
+           "collection_index": 33,
+           "offset": [
+            224,
+            64
+           ]
+          }
+         },
+         {
+          "p34@server_form.bedrock_map_sharp": {
+           "collection_index": 34,
+           "offset": [
+            256,
+            64
+           ]
+          }
+         },
+         {
+          "p35@server_form.bedrock_map_sharp": {
+           "collection_index": 35,
+           "offset": [
+            288,
+            64
+           ]
+          }
+         },
+         {
+          "p36@server_form.bedrock_map_sharp": {
+           "collection_index": 36,
+           "offset": [
+            320,
+            64
+           ]
+          }
+         },
+         {
+          "p37@server_form.bedrock_map_sharp": {
+           "collection_index": 37,
+           "offset": [
+            352,
+            64
+           ]
+          }
+         },
+         {
+          "p38@server_form.bedrock_map_sharp": {
+           "collection_index": 38,
+           "offset": [
+            384,
+            64
+           ]
+          }
+         },
+         {
+          "p39@server_form.bedrock_map_sharp": {
+           "collection_index": 39,
+           "offset": [
+            0,
+            96
+           ]
+          }
+         },
+         {
+          "p40@server_form.bedrock_map_sharp": {
+           "collection_index": 40,
+           "offset": [
+            32,
+            96
+           ]
+          }
+         },
+         {
+          "p41@server_form.bedrock_map_sharp": {
+           "collection_index": 41,
+           "offset": [
+            64,
+            96
+           ]
+          }
+         },
+         {
+          "p42@server_form.bedrock_map_sharp": {
+           "collection_index": 42,
+           "offset": [
+            96,
+            96
+           ]
+          }
+         },
+         {
+          "p43@server_form.bedrock_map_sharp": {
+           "collection_index": 43,
+           "offset": [
+            128,
+            96
+           ]
+          }
+         },
+         {
+          "p44@server_form.bedrock_map_sharp": {
+           "collection_index": 44,
+           "offset": [
+            160,
+            96
+           ]
+          }
+         },
+         {
+          "p45@server_form.bedrock_map_sharp": {
+           "collection_index": 45,
+           "offset": [
+            192,
+            96
+           ]
+          }
+         },
+         {
+          "p46@server_form.bedrock_map_sharp": {
+           "collection_index": 46,
+           "offset": [
+            224,
+            96
+           ]
+          }
+         },
+         {
+          "p47@server_form.bedrock_map_sharp": {
+           "collection_index": 47,
+           "offset": [
+            256,
+            96
+           ]
+          }
+         },
+         {
+          "p48@server_form.bedrock_map_sharp": {
+           "collection_index": 48,
+           "offset": [
+            288,
+            96
+           ]
+          }
+         },
+         {
+          "p49@server_form.bedrock_map_sharp": {
+           "collection_index": 49,
+           "offset": [
+            320,
+            96
+           ]
+          }
+         },
+         {
+          "p50@server_form.bedrock_map_sharp": {
+           "collection_index": 50,
+           "offset": [
+            352,
+            96
+           ]
+          }
+         },
+         {
+          "p51@server_form.bedrock_map_sharp": {
+           "collection_index": 51,
+           "offset": [
+            384,
+            96
+           ]
+          }
+         },
+         {
+          "p52@server_form.bedrock_map_sharp": {
+           "collection_index": 52,
+           "offset": [
+            0,
+            128
+           ]
+          }
+         },
+         {
+          "p53@server_form.bedrock_map_sharp": {
+           "collection_index": 53,
+           "offset": [
+            32,
+            128
+           ]
+          }
+         },
+         {
+          "p54@server_form.bedrock_map_sharp": {
+           "collection_index": 54,
+           "offset": [
+            64,
+            128
+           ]
+          }
+         },
+         {
+          "p55@server_form.bedrock_map_sharp": {
+           "collection_index": 55,
+           "offset": [
+            96,
+            128
+           ]
+          }
+         },
+         {
+          "p56@server_form.bedrock_map_sharp": {
+           "collection_index": 56,
+           "offset": [
+            128,
+            128
+           ]
+          }
+         },
+         {
+          "p57@server_form.bedrock_map_sharp": {
+           "collection_index": 57,
+           "offset": [
+            160,
+            128
+           ]
+          }
+         },
+         {
+          "p58@server_form.bedrock_map_sharp": {
+           "collection_index": 58,
+           "offset": [
+            192,
+            128
+           ]
+          }
+         },
+         {
+          "p59@server_form.bedrock_map_sharp": {
+           "collection_index": 59,
+           "offset": [
+            224,
+            128
+           ]
+          }
+         },
+         {
+          "p60@server_form.bedrock_map_sharp": {
+           "collection_index": 60,
+           "offset": [
+            256,
+            128
+           ]
+          }
+         },
+         {
+          "p61@server_form.bedrock_map_sharp": {
+           "collection_index": 61,
+           "offset": [
+            288,
+            128
+           ]
+          }
+         },
+         {
+          "p62@server_form.bedrock_map_sharp": {
+           "collection_index": 62,
+           "offset": [
+            320,
+            128
+           ]
+          }
+         },
+         {
+          "p63@server_form.bedrock_map_sharp": {
+           "collection_index": 63,
+           "offset": [
+            352,
+            128
+           ]
+          }
+         },
+         {
+          "p64@server_form.bedrock_map_sharp": {
+           "collection_index": 64,
+           "offset": [
+            384,
+            128
+           ]
+          }
+         },
+         {
+          "p65@server_form.bedrock_map_sharp": {
+           "collection_index": 65,
+           "offset": [
+            0,
+            160
+           ]
+          }
+         },
+         {
+          "p66@server_form.bedrock_map_sharp": {
+           "collection_index": 66,
+           "offset": [
+            32,
+            160
+           ]
+          }
+         },
+         {
+          "p67@server_form.bedrock_map_sharp": {
+           "collection_index": 67,
+           "offset": [
+            64,
+            160
+           ]
+          }
+         },
+         {
+          "p68@server_form.bedrock_map_sharp": {
+           "collection_index": 68,
+           "offset": [
+            96,
+            160
+           ]
+          }
+         },
+         {
+          "p69@server_form.bedrock_map_sharp": {
+           "collection_index": 69,
+           "offset": [
+            128,
+            160
+           ]
+          }
+         },
+         {
+          "p70@server_form.bedrock_map_sharp": {
+           "collection_index": 70,
+           "offset": [
+            160,
+            160
+           ]
+          }
+         },
+         {
+          "p71@server_form.bedrock_map_sharp": {
+           "collection_index": 71,
+           "offset": [
+            192,
+            160
+           ]
+          }
+         },
+         {
+          "p72@server_form.bedrock_map_sharp": {
+           "collection_index": 72,
+           "offset": [
+            224,
+            160
+           ]
+          }
+         },
+         {
+          "p73@server_form.bedrock_map_sharp": {
+           "collection_index": 73,
+           "offset": [
+            256,
+            160
+           ]
+          }
+         },
+         {
+          "p74@server_form.bedrock_map_sharp": {
+           "collection_index": 74,
+           "offset": [
+            288,
+            160
+           ]
+          }
+         },
+         {
+          "p75@server_form.bedrock_map_sharp": {
+           "collection_index": 75,
+           "offset": [
+            320,
+            160
+           ]
+          }
+         },
+         {
+          "p76@server_form.bedrock_map_sharp": {
+           "collection_index": 76,
+           "offset": [
+            352,
+            160
+           ]
+          }
+         },
+         {
+          "p77@server_form.bedrock_map_sharp": {
+           "collection_index": 77,
+           "offset": [
+            384,
+            160
+           ]
+          }
+         },
+         {
+          "p78@server_form.bedrock_map_sharp": {
+           "collection_index": 78,
+           "offset": [
+            0,
+            192
+           ]
+          }
+         },
+         {
+          "p79@server_form.bedrock_map_sharp": {
+           "collection_index": 79,
+           "offset": [
+            32,
+            192
+           ]
+          }
+         },
+         {
+          "p80@server_form.bedrock_map_sharp": {
+           "collection_index": 80,
+           "offset": [
+            64,
+            192
+           ]
+          }
+         },
+         {
+          "p81@server_form.bedrock_map_sharp": {
+           "collection_index": 81,
+           "offset": [
+            96,
+            192
+           ]
+          }
+         },
+         {
+          "p82@server_form.bedrock_map_sharp": {
+           "collection_index": 82,
+           "offset": [
+            128,
+            192
+           ]
+          }
+         },
+         {
+          "p83@server_form.bedrock_map_sharp": {
+           "collection_index": 83,
+           "offset": [
+            160,
+            192
+           ]
+          }
+         },
+         {
+          "p84@server_form.bedrock_map_sharp": {
+           "collection_index": 84,
+           "offset": [
+            192,
+            192
+           ]
+          }
+         },
+         {
+          "p85@server_form.bedrock_map_sharp": {
+           "collection_index": 85,
+           "offset": [
+            224,
+            192
+           ]
+          }
+         },
+         {
+          "p86@server_form.bedrock_map_sharp": {
+           "collection_index": 86,
+           "offset": [
+            256,
+            192
+           ]
+          }
+         },
+         {
+          "p87@server_form.bedrock_map_sharp": {
+           "collection_index": 87,
+           "offset": [
+            288,
+            192
+           ]
+          }
+         },
+         {
+          "p88@server_form.bedrock_map_sharp": {
+           "collection_index": 88,
+           "offset": [
+            320,
+            192
+           ]
+          }
+         },
+         {
+          "p89@server_form.bedrock_map_sharp": {
+           "collection_index": 89,
+           "offset": [
+            352,
+            192
+           ]
+          }
+         },
+         {
+          "p90@server_form.bedrock_map_sharp": {
+           "collection_index": 90,
+           "offset": [
+            384,
+            192
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "light": {
+        "type": "collection_panel",
+        "size": [
+         416,
+         224
+        ],
+        "layer": 2,
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "collection_name": "form_buttons",
+        "bindings": [
+         {
+          "binding_name": "#title_text"
+         },
+         {
+          "binding_type": "view",
+          "source_property_name": "(not ((#title_text - 'light:') = #title_text))",
+          "target_property_name": "#visible"
+         }
+        ],
+        "controls": [
+         {
+          "p0@server_form.bedrock_map_light": {
+           "collection_index": 0,
+           "offset": [
+            0,
+            0
+           ]
+          }
+         },
+         {
+          "p1@server_form.bedrock_map_light": {
+           "collection_index": 1,
+           "offset": [
+            32,
+            0
+           ]
+          }
+         },
+         {
+          "p2@server_form.bedrock_map_light": {
+           "collection_index": 2,
+           "offset": [
+            64,
+            0
+           ]
+          }
+         },
+         {
+          "p3@server_form.bedrock_map_light": {
+           "collection_index": 3,
+           "offset": [
+            96,
+            0
+           ]
+          }
+         },
+         {
+          "p4@server_form.bedrock_map_light": {
+           "collection_index": 4,
+           "offset": [
+            128,
+            0
+           ]
+          }
+         },
+         {
+          "p5@server_form.bedrock_map_light": {
+           "collection_index": 5,
+           "offset": [
+            160,
+            0
+           ]
+          }
+         },
+         {
+          "p6@server_form.bedrock_map_light": {
+           "collection_index": 6,
+           "offset": [
+            192,
+            0
+           ]
+          }
+         },
+         {
+          "p7@server_form.bedrock_map_light": {
+           "collection_index": 7,
+           "offset": [
+            224,
+            0
+           ]
+          }
+         },
+         {
+          "p8@server_form.bedrock_map_light": {
+           "collection_index": 8,
+           "offset": [
+            256,
+            0
+           ]
+          }
+         },
+         {
+          "p9@server_form.bedrock_map_light": {
+           "collection_index": 9,
+           "offset": [
+            288,
+            0
+           ]
+          }
+         },
+         {
+          "p10@server_form.bedrock_map_light": {
+           "collection_index": 10,
+           "offset": [
+            320,
+            0
+           ]
+          }
+         },
+         {
+          "p11@server_form.bedrock_map_light": {
+           "collection_index": 11,
+           "offset": [
+            352,
+            0
+           ]
+          }
+         },
+         {
+          "p12@server_form.bedrock_map_light": {
+           "collection_index": 12,
+           "offset": [
+            384,
+            0
+           ]
+          }
+         },
+         {
+          "p13@server_form.bedrock_map_light": {
+           "collection_index": 13,
+           "offset": [
+            0,
+            32
+           ]
+          }
+         },
+         {
+          "p14@server_form.bedrock_map_light": {
+           "collection_index": 14,
+           "offset": [
+            32,
+            32
+           ]
+          }
+         },
+         {
+          "p15@server_form.bedrock_map_light": {
+           "collection_index": 15,
+           "offset": [
+            64,
+            32
+           ]
+          }
+         },
+         {
+          "p16@server_form.bedrock_map_light": {
+           "collection_index": 16,
+           "offset": [
+            96,
+            32
+           ]
+          }
+         },
+         {
+          "p17@server_form.bedrock_map_light": {
+           "collection_index": 17,
+           "offset": [
+            128,
+            32
+           ]
+          }
+         },
+         {
+          "p18@server_form.bedrock_map_light": {
+           "collection_index": 18,
+           "offset": [
+            160,
+            32
+           ]
+          }
+         },
+         {
+          "p19@server_form.bedrock_map_light": {
+           "collection_index": 19,
+           "offset": [
+            192,
+            32
+           ]
+          }
+         },
+         {
+          "p20@server_form.bedrock_map_light": {
+           "collection_index": 20,
+           "offset": [
+            224,
+            32
+           ]
+          }
+         },
+         {
+          "p21@server_form.bedrock_map_light": {
+           "collection_index": 21,
+           "offset": [
+            256,
+            32
+           ]
+          }
+         },
+         {
+          "p22@server_form.bedrock_map_light": {
+           "collection_index": 22,
+           "offset": [
+            288,
+            32
+           ]
+          }
+         },
+         {
+          "p23@server_form.bedrock_map_light": {
+           "collection_index": 23,
+           "offset": [
+            320,
+            32
+           ]
+          }
+         },
+         {
+          "p24@server_form.bedrock_map_light": {
+           "collection_index": 24,
+           "offset": [
+            352,
+            32
+           ]
+          }
+         },
+         {
+          "p25@server_form.bedrock_map_light": {
+           "collection_index": 25,
+           "offset": [
+            384,
+            32
+           ]
+          }
+         },
+         {
+          "p26@server_form.bedrock_map_light": {
+           "collection_index": 26,
+           "offset": [
+            0,
+            64
+           ]
+          }
+         },
+         {
+          "p27@server_form.bedrock_map_light": {
+           "collection_index": 27,
+           "offset": [
+            32,
+            64
+           ]
+          }
+         },
+         {
+          "p28@server_form.bedrock_map_light": {
+           "collection_index": 28,
+           "offset": [
+            64,
+            64
+           ]
+          }
+         },
+         {
+          "p29@server_form.bedrock_map_light": {
+           "collection_index": 29,
+           "offset": [
+            96,
+            64
+           ]
+          }
+         },
+         {
+          "p30@server_form.bedrock_map_light": {
+           "collection_index": 30,
+           "offset": [
+            128,
+            64
+           ]
+          }
+         },
+         {
+          "p31@server_form.bedrock_map_light": {
+           "collection_index": 31,
+           "offset": [
+            160,
+            64
+           ]
+          }
+         },
+         {
+          "p32@server_form.bedrock_map_light": {
+           "collection_index": 32,
+           "offset": [
+            192,
+            64
+           ]
+          }
+         },
+         {
+          "p33@server_form.bedrock_map_light": {
+           "collection_index": 33,
+           "offset": [
+            224,
+            64
+           ]
+          }
+         },
+         {
+          "p34@server_form.bedrock_map_light": {
+           "collection_index": 34,
+           "offset": [
+            256,
+            64
+           ]
+          }
+         },
+         {
+          "p35@server_form.bedrock_map_light": {
+           "collection_index": 35,
+           "offset": [
+            288,
+            64
+           ]
+          }
+         },
+         {
+          "p36@server_form.bedrock_map_light": {
+           "collection_index": 36,
+           "offset": [
+            320,
+            64
+           ]
+          }
+         },
+         {
+          "p37@server_form.bedrock_map_light": {
+           "collection_index": 37,
+           "offset": [
+            352,
+            64
+           ]
+          }
+         },
+         {
+          "p38@server_form.bedrock_map_light": {
+           "collection_index": 38,
+           "offset": [
+            384,
+            64
+           ]
+          }
+         },
+         {
+          "p39@server_form.bedrock_map_light": {
+           "collection_index": 39,
+           "offset": [
+            0,
+            96
+           ]
+          }
+         },
+         {
+          "p40@server_form.bedrock_map_light": {
+           "collection_index": 40,
+           "offset": [
+            32,
+            96
+           ]
+          }
+         },
+         {
+          "p41@server_form.bedrock_map_light": {
+           "collection_index": 41,
+           "offset": [
+            64,
+            96
+           ]
+          }
+         },
+         {
+          "p42@server_form.bedrock_map_light": {
+           "collection_index": 42,
+           "offset": [
+            96,
+            96
+           ]
+          }
+         },
+         {
+          "p43@server_form.bedrock_map_light": {
+           "collection_index": 43,
+           "offset": [
+            128,
+            96
+           ]
+          }
+         },
+         {
+          "p44@server_form.bedrock_map_light": {
+           "collection_index": 44,
+           "offset": [
+            160,
+            96
+           ]
+          }
+         },
+         {
+          "p45@server_form.bedrock_map_light": {
+           "collection_index": 45,
+           "offset": [
+            192,
+            96
+           ]
+          }
+         },
+         {
+          "p46@server_form.bedrock_map_light": {
+           "collection_index": 46,
+           "offset": [
+            224,
+            96
+           ]
+          }
+         },
+         {
+          "p47@server_form.bedrock_map_light": {
+           "collection_index": 47,
+           "offset": [
+            256,
+            96
+           ]
+          }
+         },
+         {
+          "p48@server_form.bedrock_map_light": {
+           "collection_index": 48,
+           "offset": [
+            288,
+            96
+           ]
+          }
+         },
+         {
+          "p49@server_form.bedrock_map_light": {
+           "collection_index": 49,
+           "offset": [
+            320,
+            96
+           ]
+          }
+         },
+         {
+          "p50@server_form.bedrock_map_light": {
+           "collection_index": 50,
+           "offset": [
+            352,
+            96
+           ]
+          }
+         },
+         {
+          "p51@server_form.bedrock_map_light": {
+           "collection_index": 51,
+           "offset": [
+            384,
+            96
+           ]
+          }
+         },
+         {
+          "p52@server_form.bedrock_map_light": {
+           "collection_index": 52,
+           "offset": [
+            0,
+            128
+           ]
+          }
+         },
+         {
+          "p53@server_form.bedrock_map_light": {
+           "collection_index": 53,
+           "offset": [
+            32,
+            128
+           ]
+          }
+         },
+         {
+          "p54@server_form.bedrock_map_light": {
+           "collection_index": 54,
+           "offset": [
+            64,
+            128
+           ]
+          }
+         },
+         {
+          "p55@server_form.bedrock_map_light": {
+           "collection_index": 55,
+           "offset": [
+            96,
+            128
+           ]
+          }
+         },
+         {
+          "p56@server_form.bedrock_map_light": {
+           "collection_index": 56,
+           "offset": [
+            128,
+            128
+           ]
+          }
+         },
+         {
+          "p57@server_form.bedrock_map_light": {
+           "collection_index": 57,
+           "offset": [
+            160,
+            128
+           ]
+          }
+         },
+         {
+          "p58@server_form.bedrock_map_light": {
+           "collection_index": 58,
+           "offset": [
+            192,
+            128
+           ]
+          }
+         },
+         {
+          "p59@server_form.bedrock_map_light": {
+           "collection_index": 59,
+           "offset": [
+            224,
+            128
+           ]
+          }
+         },
+         {
+          "p60@server_form.bedrock_map_light": {
+           "collection_index": 60,
+           "offset": [
+            256,
+            128
+           ]
+          }
+         },
+         {
+          "p61@server_form.bedrock_map_light": {
+           "collection_index": 61,
+           "offset": [
+            288,
+            128
+           ]
+          }
+         },
+         {
+          "p62@server_form.bedrock_map_light": {
+           "collection_index": 62,
+           "offset": [
+            320,
+            128
+           ]
+          }
+         },
+         {
+          "p63@server_form.bedrock_map_light": {
+           "collection_index": 63,
+           "offset": [
+            352,
+            128
+           ]
+          }
+         },
+         {
+          "p64@server_form.bedrock_map_light": {
+           "collection_index": 64,
+           "offset": [
+            384,
+            128
+           ]
+          }
+         },
+         {
+          "p65@server_form.bedrock_map_light": {
+           "collection_index": 65,
+           "offset": [
+            0,
+            160
+           ]
+          }
+         },
+         {
+          "p66@server_form.bedrock_map_light": {
+           "collection_index": 66,
+           "offset": [
+            32,
+            160
+           ]
+          }
+         },
+         {
+          "p67@server_form.bedrock_map_light": {
+           "collection_index": 67,
+           "offset": [
+            64,
+            160
+           ]
+          }
+         },
+         {
+          "p68@server_form.bedrock_map_light": {
+           "collection_index": 68,
+           "offset": [
+            96,
+            160
+           ]
+          }
+         },
+         {
+          "p69@server_form.bedrock_map_light": {
+           "collection_index": 69,
+           "offset": [
+            128,
+            160
+           ]
+          }
+         },
+         {
+          "p70@server_form.bedrock_map_light": {
+           "collection_index": 70,
+           "offset": [
+            160,
+            160
+           ]
+          }
+         },
+         {
+          "p71@server_form.bedrock_map_light": {
+           "collection_index": 71,
+           "offset": [
+            192,
+            160
+           ]
+          }
+         },
+         {
+          "p72@server_form.bedrock_map_light": {
+           "collection_index": 72,
+           "offset": [
+            224,
+            160
+           ]
+          }
+         },
+         {
+          "p73@server_form.bedrock_map_light": {
+           "collection_index": 73,
+           "offset": [
+            256,
+            160
+           ]
+          }
+         },
+         {
+          "p74@server_form.bedrock_map_light": {
+           "collection_index": 74,
+           "offset": [
+            288,
+            160
+           ]
+          }
+         },
+         {
+          "p75@server_form.bedrock_map_light": {
+           "collection_index": 75,
+           "offset": [
+            320,
+            160
+           ]
+          }
+         },
+         {
+          "p76@server_form.bedrock_map_light": {
+           "collection_index": 76,
+           "offset": [
+            352,
+            160
+           ]
+          }
+         },
+         {
+          "p77@server_form.bedrock_map_light": {
+           "collection_index": 77,
+           "offset": [
+            384,
+            160
+           ]
+          }
+         },
+         {
+          "p78@server_form.bedrock_map_light": {
+           "collection_index": 78,
+           "offset": [
+            0,
+            192
+           ]
+          }
+         },
+         {
+          "p79@server_form.bedrock_map_light": {
+           "collection_index": 79,
+           "offset": [
+            32,
+            192
+           ]
+          }
+         },
+         {
+          "p80@server_form.bedrock_map_light": {
+           "collection_index": 80,
+           "offset": [
+            64,
+            192
+           ]
+          }
+         },
+         {
+          "p81@server_form.bedrock_map_light": {
+           "collection_index": 81,
+           "offset": [
+            96,
+            192
+           ]
+          }
+         },
+         {
+          "p82@server_form.bedrock_map_light": {
+           "collection_index": 82,
+           "offset": [
+            128,
+            192
+           ]
+          }
+         },
+         {
+          "p83@server_form.bedrock_map_light": {
+           "collection_index": 83,
+           "offset": [
+            160,
+            192
+           ]
+          }
+         },
+         {
+          "p84@server_form.bedrock_map_light": {
+           "collection_index": 84,
+           "offset": [
+            192,
+            192
+           ]
+          }
+         },
+         {
+          "p85@server_form.bedrock_map_light": {
+           "collection_index": 85,
+           "offset": [
+            224,
+            192
+           ]
+          }
+         },
+         {
+          "p86@server_form.bedrock_map_light": {
+           "collection_index": 86,
+           "offset": [
+            256,
+            192
+           ]
+          }
+         },
+         {
+          "p87@server_form.bedrock_map_light": {
+           "collection_index": 87,
+           "offset": [
+            288,
+            192
+           ]
+          }
+         },
+         {
+          "p88@server_form.bedrock_map_light": {
+           "collection_index": 88,
+           "offset": [
+            320,
+            192
+           ]
+          }
+         },
+         {
+          "p89@server_form.bedrock_map_light": {
+           "collection_index": 89,
+           "offset": [
+            352,
+            192
+           ]
+          }
+         },
+         {
+          "p90@server_form.bedrock_map_light": {
+           "collection_index": 90,
+           "offset": [
+            384,
+            192
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "cells": {
+        "type": "collection_panel",
+        "size": [
+         416,
+         224
+        ],
+        "layer": 2,
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "collection_name": "form_buttons",
+        "controls": [
+         {
+          "c0@server_form.bedrock_map_cell": {
+           "collection_index": 0,
+           "offset": [
+            0,
+            0
+           ],
+           "$id": "map_0_0"
+          }
+         },
+         {
+          "c1@server_form.bedrock_map_cell": {
+           "collection_index": 1,
+           "offset": [
+            32,
+            0
+           ],
+           "$id": "map_1_0"
+          }
+         },
+         {
+          "c2@server_form.bedrock_map_cell": {
+           "collection_index": 2,
+           "offset": [
+            64,
+            0
+           ],
+           "$id": "map_2_0"
+          }
+         },
+         {
+          "c3@server_form.bedrock_map_cell": {
+           "collection_index": 3,
+           "offset": [
+            96,
+            0
+           ],
+           "$id": "map_3_0"
+          }
+         },
+         {
+          "c4@server_form.bedrock_map_cell": {
+           "collection_index": 4,
+           "offset": [
+            128,
+            0
+           ],
+           "$id": "map_4_0"
+          }
+         },
+         {
+          "c5@server_form.bedrock_map_cell": {
+           "collection_index": 5,
+           "offset": [
+            160,
+            0
+           ],
+           "$id": "map_5_0"
+          }
+         },
+         {
+          "c6@server_form.bedrock_map_cell": {
+           "collection_index": 6,
+           "offset": [
+            192,
+            0
+           ],
+           "$id": "map_6_0"
+          }
+         },
+         {
+          "c7@server_form.bedrock_map_cell": {
+           "collection_index": 7,
+           "offset": [
+            224,
+            0
+           ],
+           "$id": "map_7_0"
+          }
+         },
+         {
+          "c8@server_form.bedrock_map_cell": {
+           "collection_index": 8,
+           "offset": [
+            256,
+            0
+           ],
+           "$id": "map_8_0"
+          }
+         },
+         {
+          "c9@server_form.bedrock_map_cell": {
+           "collection_index": 9,
+           "offset": [
+            288,
+            0
+           ],
+           "$id": "map_9_0"
+          }
+         },
+         {
+          "c10@server_form.bedrock_map_cell": {
+           "collection_index": 10,
+           "offset": [
+            320,
+            0
+           ],
+           "$id": "map_10_0"
+          }
+         },
+         {
+          "c11@server_form.bedrock_map_cell": {
+           "collection_index": 11,
+           "offset": [
+            352,
+            0
+           ],
+           "$id": "map_11_0"
+          }
+         },
+         {
+          "c12@server_form.bedrock_map_cell": {
+           "collection_index": 12,
+           "offset": [
+            384,
+            0
+           ],
+           "$id": "map_12_0"
+          }
+         },
+         {
+          "c13@server_form.bedrock_map_cell": {
+           "collection_index": 13,
+           "offset": [
+            0,
+            32
+           ],
+           "$id": "map_0_1"
+          }
+         },
+         {
+          "c14@server_form.bedrock_map_cell": {
+           "collection_index": 14,
+           "offset": [
+            32,
+            32
+           ],
+           "$id": "map_1_1"
+          }
+         },
+         {
+          "c15@server_form.bedrock_map_cell": {
+           "collection_index": 15,
+           "offset": [
+            64,
+            32
+           ],
+           "$id": "map_2_1"
+          }
+         },
+         {
+          "c16@server_form.bedrock_map_cell": {
+           "collection_index": 16,
+           "offset": [
+            96,
+            32
+           ],
+           "$id": "map_3_1"
+          }
+         },
+         {
+          "c17@server_form.bedrock_map_cell": {
+           "collection_index": 17,
+           "offset": [
+            128,
+            32
+           ],
+           "$id": "map_4_1"
+          }
+         },
+         {
+          "c18@server_form.bedrock_map_cell": {
+           "collection_index": 18,
+           "offset": [
+            160,
+            32
+           ],
+           "$id": "map_5_1"
+          }
+         },
+         {
+          "c19@server_form.bedrock_map_cell": {
+           "collection_index": 19,
+           "offset": [
+            192,
+            32
+           ],
+           "$id": "map_6_1"
+          }
+         },
+         {
+          "c20@server_form.bedrock_map_cell": {
+           "collection_index": 20,
+           "offset": [
+            224,
+            32
+           ],
+           "$id": "map_7_1"
+          }
+         },
+         {
+          "c21@server_form.bedrock_map_cell": {
+           "collection_index": 21,
+           "offset": [
+            256,
+            32
+           ],
+           "$id": "map_8_1"
+          }
+         },
+         {
+          "c22@server_form.bedrock_map_cell": {
+           "collection_index": 22,
+           "offset": [
+            288,
+            32
+           ],
+           "$id": "map_9_1"
+          }
+         },
+         {
+          "c23@server_form.bedrock_map_cell": {
+           "collection_index": 23,
+           "offset": [
+            320,
+            32
+           ],
+           "$id": "map_10_1"
+          }
+         },
+         {
+          "c24@server_form.bedrock_map_cell": {
+           "collection_index": 24,
+           "offset": [
+            352,
+            32
+           ],
+           "$id": "map_11_1"
+          }
+         },
+         {
+          "c25@server_form.bedrock_map_cell": {
+           "collection_index": 25,
+           "offset": [
+            384,
+            32
+           ],
+           "$id": "map_12_1"
+          }
+         },
+         {
+          "c26@server_form.bedrock_map_cell": {
+           "collection_index": 26,
+           "offset": [
+            0,
+            64
+           ],
+           "$id": "map_0_2"
+          }
+         },
+         {
+          "c27@server_form.bedrock_map_cell": {
+           "collection_index": 27,
+           "offset": [
+            32,
+            64
+           ],
+           "$id": "map_1_2"
+          }
+         },
+         {
+          "c28@server_form.bedrock_map_cell": {
+           "collection_index": 28,
+           "offset": [
+            64,
+            64
+           ],
+           "$id": "map_2_2"
+          }
+         },
+         {
+          "c29@server_form.bedrock_map_cell": {
+           "collection_index": 29,
+           "offset": [
+            96,
+            64
+           ],
+           "$id": "map_3_2"
+          }
+         },
+         {
+          "c30@server_form.bedrock_map_cell": {
+           "collection_index": 30,
+           "offset": [
+            128,
+            64
+           ],
+           "$id": "map_4_2"
+          }
+         },
+         {
+          "c31@server_form.bedrock_map_cell": {
+           "collection_index": 31,
+           "offset": [
+            160,
+            64
+           ],
+           "$id": "map_5_2"
+          }
+         },
+         {
+          "c32@server_form.bedrock_map_cell": {
+           "collection_index": 32,
+           "offset": [
+            192,
+            64
+           ],
+           "$id": "map_6_2"
+          }
+         },
+         {
+          "c33@server_form.bedrock_map_cell": {
+           "collection_index": 33,
+           "offset": [
+            224,
+            64
+           ],
+           "$id": "map_7_2"
+          }
+         },
+         {
+          "c34@server_form.bedrock_map_cell": {
+           "collection_index": 34,
+           "offset": [
+            256,
+            64
+           ],
+           "$id": "map_8_2"
+          }
+         },
+         {
+          "c35@server_form.bedrock_map_cell": {
+           "collection_index": 35,
+           "offset": [
+            288,
+            64
+           ],
+           "$id": "map_9_2"
+          }
+         },
+         {
+          "c36@server_form.bedrock_map_cell": {
+           "collection_index": 36,
+           "offset": [
+            320,
+            64
+           ],
+           "$id": "map_10_2"
+          }
+         },
+         {
+          "c37@server_form.bedrock_map_cell": {
+           "collection_index": 37,
+           "offset": [
+            352,
+            64
+           ],
+           "$id": "map_11_2"
+          }
+         },
+         {
+          "c38@server_form.bedrock_map_cell": {
+           "collection_index": 38,
+           "offset": [
+            384,
+            64
+           ],
+           "$id": "map_12_2"
+          }
+         },
+         {
+          "c39@server_form.bedrock_map_cell": {
+           "collection_index": 39,
+           "offset": [
+            0,
+            96
+           ],
+           "$id": "map_0_3"
+          }
+         },
+         {
+          "c40@server_form.bedrock_map_cell": {
+           "collection_index": 40,
+           "offset": [
+            32,
+            96
+           ],
+           "$id": "map_1_3"
+          }
+         },
+         {
+          "c41@server_form.bedrock_map_cell": {
+           "collection_index": 41,
+           "offset": [
+            64,
+            96
+           ],
+           "$id": "map_2_3"
+          }
+         },
+         {
+          "c42@server_form.bedrock_map_cell": {
+           "collection_index": 42,
+           "offset": [
+            96,
+            96
+           ],
+           "$id": "map_3_3"
+          }
+         },
+         {
+          "c43@server_form.bedrock_map_cell": {
+           "collection_index": 43,
+           "offset": [
+            128,
+            96
+           ],
+           "$id": "map_4_3"
+          }
+         },
+         {
+          "c44@server_form.bedrock_map_cell": {
+           "collection_index": 44,
+           "offset": [
+            160,
+            96
+           ],
+           "$id": "map_5_3"
+          }
+         },
+         {
+          "c45@server_form.bedrock_map_cell": {
+           "collection_index": 45,
+           "offset": [
+            192,
+            96
+           ],
+           "$id": "map_6_3",
+           "$first": 10
+          }
+         },
+         {
+          "c46@server_form.bedrock_map_cell": {
+           "collection_index": 46,
+           "offset": [
+            224,
+            96
+           ],
+           "$id": "map_7_3"
+          }
+         },
+         {
+          "c47@server_form.bedrock_map_cell": {
+           "collection_index": 47,
+           "offset": [
+            256,
+            96
+           ],
+           "$id": "map_8_3"
+          }
+         },
+         {
+          "c48@server_form.bedrock_map_cell": {
+           "collection_index": 48,
+           "offset": [
+            288,
+            96
+           ],
+           "$id": "map_9_3"
+          }
+         },
+         {
+          "c49@server_form.bedrock_map_cell": {
+           "collection_index": 49,
+           "offset": [
+            320,
+            96
+           ],
+           "$id": "map_10_3"
+          }
+         },
+         {
+          "c50@server_form.bedrock_map_cell": {
+           "collection_index": 50,
+           "offset": [
+            352,
+            96
+           ],
+           "$id": "map_11_3"
+          }
+         },
+         {
+          "c51@server_form.bedrock_map_cell": {
+           "collection_index": 51,
+           "offset": [
+            384,
+            96
+           ],
+           "$id": "map_12_3"
+          }
+         },
+         {
+          "c52@server_form.bedrock_map_cell": {
+           "collection_index": 52,
+           "offset": [
+            0,
+            128
+           ],
+           "$id": "map_0_4"
+          }
+         },
+         {
+          "c53@server_form.bedrock_map_cell": {
+           "collection_index": 53,
+           "offset": [
+            32,
+            128
+           ],
+           "$id": "map_1_4"
+          }
+         },
+         {
+          "c54@server_form.bedrock_map_cell": {
+           "collection_index": 54,
+           "offset": [
+            64,
+            128
+           ],
+           "$id": "map_2_4"
+          }
+         },
+         {
+          "c55@server_form.bedrock_map_cell": {
+           "collection_index": 55,
+           "offset": [
+            96,
+            128
+           ],
+           "$id": "map_3_4"
+          }
+         },
+         {
+          "c56@server_form.bedrock_map_cell": {
+           "collection_index": 56,
+           "offset": [
+            128,
+            128
+           ],
+           "$id": "map_4_4"
+          }
+         },
+         {
+          "c57@server_form.bedrock_map_cell": {
+           "collection_index": 57,
+           "offset": [
+            160,
+            128
+           ],
+           "$id": "map_5_4"
+          }
+         },
+         {
+          "c58@server_form.bedrock_map_cell": {
+           "collection_index": 58,
+           "offset": [
+            192,
+            128
+           ],
+           "$id": "map_6_4"
+          }
+         },
+         {
+          "c59@server_form.bedrock_map_cell": {
+           "collection_index": 59,
+           "offset": [
+            224,
+            128
+           ],
+           "$id": "map_7_4"
+          }
+         },
+         {
+          "c60@server_form.bedrock_map_cell": {
+           "collection_index": 60,
+           "offset": [
+            256,
+            128
+           ],
+           "$id": "map_8_4"
+          }
+         },
+         {
+          "c61@server_form.bedrock_map_cell": {
+           "collection_index": 61,
+           "offset": [
+            288,
+            128
+           ],
+           "$id": "map_9_4"
+          }
+         },
+         {
+          "c62@server_form.bedrock_map_cell": {
+           "collection_index": 62,
+           "offset": [
+            320,
+            128
+           ],
+           "$id": "map_10_4"
+          }
+         },
+         {
+          "c63@server_form.bedrock_map_cell": {
+           "collection_index": 63,
+           "offset": [
+            352,
+            128
+           ],
+           "$id": "map_11_4"
+          }
+         },
+         {
+          "c64@server_form.bedrock_map_cell": {
+           "collection_index": 64,
+           "offset": [
+            384,
+            128
+           ],
+           "$id": "map_12_4"
+          }
+         },
+         {
+          "c65@server_form.bedrock_map_cell": {
+           "collection_index": 65,
+           "offset": [
+            0,
+            160
+           ],
+           "$id": "map_0_5"
+          }
+         },
+         {
+          "c66@server_form.bedrock_map_cell": {
+           "collection_index": 66,
+           "offset": [
+            32,
+            160
+           ],
+           "$id": "map_1_5"
+          }
+         },
+         {
+          "c67@server_form.bedrock_map_cell": {
+           "collection_index": 67,
+           "offset": [
+            64,
+            160
+           ],
+           "$id": "map_2_5"
+          }
+         },
+         {
+          "c68@server_form.bedrock_map_cell": {
+           "collection_index": 68,
+           "offset": [
+            96,
+            160
+           ],
+           "$id": "map_3_5"
+          }
+         },
+         {
+          "c69@server_form.bedrock_map_cell": {
+           "collection_index": 69,
+           "offset": [
+            128,
+            160
+           ],
+           "$id": "map_4_5"
+          }
+         },
+         {
+          "c70@server_form.bedrock_map_cell": {
+           "collection_index": 70,
+           "offset": [
+            160,
+            160
+           ],
+           "$id": "map_5_5"
+          }
+         },
+         {
+          "c71@server_form.bedrock_map_cell": {
+           "collection_index": 71,
+           "offset": [
+            192,
+            160
+           ],
+           "$id": "map_6_5"
+          }
+         },
+         {
+          "c72@server_form.bedrock_map_cell": {
+           "collection_index": 72,
+           "offset": [
+            224,
+            160
+           ],
+           "$id": "map_7_5"
+          }
+         },
+         {
+          "c73@server_form.bedrock_map_cell": {
+           "collection_index": 73,
+           "offset": [
+            256,
+            160
+           ],
+           "$id": "map_8_5"
+          }
+         },
+         {
+          "c74@server_form.bedrock_map_cell": {
+           "collection_index": 74,
+           "offset": [
+            288,
+            160
+           ],
+           "$id": "map_9_5"
+          }
+         },
+         {
+          "c75@server_form.bedrock_map_cell": {
+           "collection_index": 75,
+           "offset": [
+            320,
+            160
+           ],
+           "$id": "map_10_5"
+          }
+         },
+         {
+          "c76@server_form.bedrock_map_cell": {
+           "collection_index": 76,
+           "offset": [
+            352,
+            160
+           ],
+           "$id": "map_11_5"
+          }
+         },
+         {
+          "c77@server_form.bedrock_map_cell": {
+           "collection_index": 77,
+           "offset": [
+            384,
+            160
+           ],
+           "$id": "map_12_5"
+          }
+         },
+         {
+          "c78@server_form.bedrock_map_cell": {
+           "collection_index": 78,
+           "offset": [
+            0,
+            192
+           ],
+           "$id": "map_0_6",
+           "$down": "tool_minus"
+          }
+         },
+         {
+          "c79@server_form.bedrock_map_cell": {
+           "collection_index": 79,
+           "offset": [
+            32,
+            192
+           ],
+           "$id": "map_1_6",
+           "$down": "tool_minus"
+          }
+         },
+         {
+          "c80@server_form.bedrock_map_cell": {
+           "collection_index": 80,
+           "offset": [
+            64,
+            192
+           ],
+           "$id": "map_2_6",
+           "$down": "tool_plus"
+          }
+         },
+         {
+          "c81@server_form.bedrock_map_cell": {
+           "collection_index": 81,
+           "offset": [
+            96,
+            192
+           ],
+           "$id": "map_3_6",
+           "$down": "tool_plus"
+          }
+         },
+         {
+          "c82@server_form.bedrock_map_cell": {
+           "collection_index": 82,
+           "offset": [
+            128,
+            192
+           ],
+           "$id": "map_4_6",
+           "$down": "tool_me"
+          }
+         },
+         {
+          "c83@server_form.bedrock_map_cell": {
+           "collection_index": 83,
+           "offset": [
+            160,
+            192
+           ],
+           "$id": "map_5_6",
+           "$down": "tool_me"
+          }
+         },
+         {
+          "c84@server_form.bedrock_map_cell": {
+           "collection_index": 84,
+           "offset": [
+            192,
+            192
+           ],
+           "$id": "map_6_6",
+           "$down": "tool_star"
+          }
+         },
+         {
+          "c85@server_form.bedrock_map_cell": {
+           "collection_index": 85,
+           "offset": [
+            224,
+            192
+           ],
+           "$id": "map_7_6",
+           "$down": "tool_star"
+          }
+         },
+         {
+          "c86@server_form.bedrock_map_cell": {
+           "collection_index": 86,
+           "offset": [
+            256,
+            192
+           ],
+           "$id": "map_8_6",
+           "$down": "tool_star"
+          }
+         },
+         {
+          "c87@server_form.bedrock_map_cell": {
+           "collection_index": 87,
+           "offset": [
+            288,
+            192
+           ],
+           "$id": "map_9_6",
+           "$down": "tool_face"
+          }
+         },
+         {
+          "c88@server_form.bedrock_map_cell": {
+           "collection_index": 88,
+           "offset": [
+            320,
+            192
+           ],
+           "$id": "map_10_6",
+           "$down": "tool_face"
+          }
+         },
+         {
+          "c89@server_form.bedrock_map_cell": {
+           "collection_index": 89,
+           "offset": [
+            352,
+            192
+           ],
+           "$id": "map_11_6",
+           "$down": "tool_close"
+          }
+         },
+         {
+          "c90@server_form.bedrock_map_cell": {
+           "collection_index": 90,
+           "offset": [
+            384,
+            192
+           ],
+           "$id": "map_12_6",
+           "$down": "tool_close"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "go_north": {
+        "type": "image",
+        "texture": "textures/minimap/go_north",
+        "size": [
+         14,
+         14
+        ],
+        "layer": 20,
+        "anchor_from": "top_middle",
+        "anchor_to": "top_middle",
+        "offset": [
+         0,
+         20
+        ]
+       }
+      },
+      {
+       "go_south": {
+        "type": "image",
+        "texture": "textures/minimap/go_south",
+        "size": [
+         14,
+         14
+        ],
+        "layer": 20,
+        "anchor_from": "bottom_middle",
+        "anchor_to": "bottom_middle",
+        "offset": [
+         0,
+         -16
+        ]
+       }
+      },
+      {
+       "go_west": {
+        "type": "image",
+        "texture": "textures/minimap/go_west",
+        "size": [
+         14,
+         14
+        ],
+        "layer": 20,
+        "anchor_from": "left_middle",
+        "anchor_to": "left_middle",
+        "offset": [
+         5,
+         0
+        ]
+       }
+      },
+      {
+       "go_east": {
+        "type": "image",
+        "texture": "textures/minimap/go_east",
+        "size": [
+         14,
+         14
+        ],
+        "layer": 20,
+        "anchor_from": "right_middle",
+        "anchor_to": "right_middle",
+        "offset": [
+         -5,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "strip": {
+     "type": "image",
+     "texture": "textures/minimap/strip",
+     "size": [
+      250,
+      24
+     ],
+     "layer": 28,
+     "anchor_from": "top_middle",
+     "anchor_to": "top_middle",
+     "offset": [
+      0,
+      1
+     ]
+    }
+   },
+   {
+    "hint": {
+     "type": "label",
+     "text": "Press a spot on the map to move there",
+     "localize": false,
+     "shadow": true,
+     "color": [
+      0.78,
+      0.78,
+      0.82
+     ],
+     "layer": 30,
+     "anchor_from": "top_middle",
+     "anchor_to": "top_middle",
+     "offset": [
+      0,
+      14
+     ]
+    }
+   },
+   {
+    "heading": {
+     "type": "label",
+     "text": "#heading",
+     "localize": false,
+     "shadow": true,
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "layer": 30,
+     "anchor_from": "top_middle",
+     "anchor_to": "top_middle",
+     "offset": [
+      0,
+      3
+     ],
+     "bindings": [
+      {
+       "binding_name": "#title_text"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(#title_text - 'bmap:')",
+       "target_property_name": "#marked"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(#marked - 'light:')",
+       "target_property_name": "#heading"
+      }
+     ]
+    }
+   },
+   {
+    "bar": {
+     "type": "stack_panel",
+     "orientation": "horizontal",
+     "size": [
+      405,
+      18
+     ],
+     "layer": 30,
+     "anchor_from": "bottom_middle",
+     "anchor_to": "bottom_middle",
+     "offset": [
+      0,
+      -1
+     ],
+     "collection_name": "form_buttons",
+     "controls": [
+      {
+       "minus@common.button": {
+        "collection_index": 91,
+        "size": [
+         68,
+         18
+        ],
+        "$focus_id": "tool_minus",
+        "$focus_override_up": "map_1_6",
+        "button_mappings": [
+         {
+          "from_button_id": "button.menu_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "pressed"
+         },
+         {
+          "from_button_id": "button.menu_ok",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "focused"
+         },
+         {
+          "from_button_id": "button.menu_tab_left",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "global"
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "controls": [
+         {
+          "default": {
+           "type": "image",
+           "texture": "textures/minimap/bar_minus",
+           "size": [
+            68,
+            18
+           ]
+          }
+         },
+         {
+          "hover": {
+           "type": "image",
+           "texture": "textures/minimap/bar_minus_on",
+           "size": [
+            68,
+            18
+           ]
+          }
+         },
+         {
+          "pressed": {
+           "type": "image",
+           "texture": "textures/minimap/bar_minus_down",
+           "size": [
+            68,
+            18
+           ]
+          }
+         },
+         {
+          "icon": {
+           "type": "panel",
+           "size": [
+            10,
+            10
+           ],
+           "layer": 3,
+           "anchor_from": "left_middle",
+           "anchor_to": "left_middle",
+           "offset": [
+            5,
+            0
+           ],
+           "controls": [
+            {
+             "image": {
+              "type": "image",
+              "texture": "textures/minimap/tool_minus",
+              "size": [
+               10,
+               10
+              ]
+             }
+            }
+           ],
+           "bindings": [
+            {
+             "binding_name": "(not #gamepad_helper_visible)",
+             "binding_name_override": "#visible"
+            }
+           ]
+          }
+         },
+         {
+          "hint@common.gamepad_helper_left_bumper": {
+           "anchor_from": "left_middle",
+           "anchor_to": "left_middle",
+           "offset": [
+            2,
+            0
+           ],
+           "layer": 3,
+           "$gamepad_helper_layer": 3,
+           "$hide_description": true,
+           "$gamepad_helper_size": [
+            16,
+            16
+           ],
+           "$gamepad_helper_icon_size": [
+            16,
+            16
+           ]
+          }
+         },
+         {
+          "words": {
+           "type": "label",
+           "text": "Zoom out",
+           "localize": false,
+           "shadow": true,
+           "color": [
+            1,
+            1,
+            1
+           ],
+           "layer": 3,
+           "anchor_from": "left_middle",
+           "anchor_to": "left_middle",
+           "offset": [
+            19,
+            0
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "gap1": {
+        "type": "panel",
+        "size": [
+         3,
+         18
+        ]
+       }
+      },
+      {
+       "plus@common.button": {
+        "collection_index": 92,
+        "size": [
+         62,
+         18
+        ],
+        "$focus_id": "tool_plus",
+        "$focus_override_up": "map_3_6",
+        "button_mappings": [
+         {
+          "from_button_id": "button.menu_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "pressed"
+         },
+         {
+          "from_button_id": "button.menu_ok",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "focused"
+         },
+         {
+          "from_button_id": "button.menu_tab_right",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "global"
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "controls": [
+         {
+          "default": {
+           "type": "image",
+           "texture": "textures/minimap/bar_plus",
+           "size": [
+            62,
+            18
+           ]
+          }
+         },
+         {
+          "hover": {
+           "type": "image",
+           "texture": "textures/minimap/bar_plus_on",
+           "size": [
+            62,
+            18
+           ]
+          }
+         },
+         {
+          "pressed": {
+           "type": "image",
+           "texture": "textures/minimap/bar_plus_down",
+           "size": [
+            62,
+            18
+           ]
+          }
+         },
+         {
+          "icon": {
+           "type": "panel",
+           "size": [
+            10,
+            10
+           ],
+           "layer": 3,
+           "anchor_from": "left_middle",
+           "anchor_to": "left_middle",
+           "offset": [
+            5,
+            0
+           ],
+           "controls": [
+            {
+             "image": {
+              "type": "image",
+              "texture": "textures/minimap/tool_plus",
+              "size": [
+               10,
+               10
+              ]
+             }
+            }
+           ],
+           "bindings": [
+            {
+             "binding_name": "(not #gamepad_helper_visible)",
+             "binding_name_override": "#visible"
+            }
+           ]
+          }
+         },
+         {
+          "hint@common.gamepad_helper_right_bumper": {
+           "anchor_from": "left_middle",
+           "anchor_to": "left_middle",
+           "offset": [
+            2,
+            0
+           ],
+           "layer": 3,
+           "$gamepad_helper_layer": 3,
+           "$hide_description": true,
+           "$gamepad_helper_size": [
+            16,
+            16
+           ],
+           "$gamepad_helper_icon_size": [
+            16,
+            16
+           ]
+          }
+         },
+         {
+          "words": {
+           "type": "label",
+           "text": "Zoom in",
+           "localize": false,
+           "shadow": true,
+           "color": [
+            1,
+            1,
+            1
+           ],
+           "layer": 3,
+           "anchor_from": "left_middle",
+           "anchor_to": "left_middle",
+           "offset": [
+            19,
+            0
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "gap2": {
+        "type": "panel",
+        "size": [
+         3,
+         18
+        ]
+       }
+      },
+      {
+       "me@common.button": {
+        "collection_index": 93,
+        "size": [
+         62,
+         18
+        ],
+        "$focus_id": "tool_me",
+        "$focus_override_up": "map_5_6",
+        "button_mappings": [
+         {
+          "from_button_id": "button.menu_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "pressed"
+         },
+         {
+          "from_button_id": "button.menu_ok",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "focused"
+         },
+         {
+          "from_button_id": "button.controller_secondary_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "global"
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "controls": [
+         {
+          "default": {
+           "type": "image",
+           "texture": "textures/minimap/bar_me",
+           "size": [
+            62,
+            18
+           ]
+          }
+         },
+         {
+          "hover": {
+           "type": "image",
+           "texture": "textures/minimap/bar_me_on",
+           "size": [
+            62,
+            18
+           ]
+          }
+         },
+         {
+          "pressed": {
+           "type": "image",
+           "texture": "textures/minimap/bar_me_down",
+           "size": [
+            62,
+            18
+           ]
+          }
+         },
+         {
+          "icon": {
+           "type": "panel",
+           "size": [
+            10,
+            10
+           ],
+           "layer": 3,
+           "anchor_from": "left_middle",
+           "anchor_to": "left_middle",
+           "offset": [
+            5,
+            0
+           ],
+           "controls": [
+            {
+             "image": {
+              "type": "image",
+              "texture": "textures/minimap/tool_me",
+              "size": [
+               10,
+               10
+              ]
+             }
+            }
+           ],
+           "bindings": [
+            {
+             "binding_name": "(not #gamepad_helper_visible)",
+             "binding_name_override": "#visible"
+            }
+           ]
+          }
+         },
+         {
+          "hint@common.gamepad_helper_y_14": {
+           "anchor_from": "left_middle",
+           "anchor_to": "left_middle",
+           "offset": [
+            2,
+            0
+           ],
+           "layer": 3,
+           "$gamepad_helper_layer": 3,
+           "$hide_description": true,
+           "$gamepad_helper_size": [
+            16,
+            16
+           ],
+           "$gamepad_helper_icon_size": [
+            16,
+            16
+           ]
+          }
+         },
+         {
+          "words": {
+           "type": "label",
+           "text": "Find me",
+           "localize": false,
+           "shadow": true,
+           "color": [
+            1,
+            1,
+            1
+           ],
+           "layer": 3,
+           "anchor_from": "left_middle",
+           "anchor_to": "left_middle",
+           "offset": [
+            19,
+            0
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "gap3": {
+        "type": "panel",
+        "size": [
+         3,
+         18
+        ]
+       }
+      },
+      {
+       "star@common.button": {
+        "collection_index": 94,
+        "size": [
+         73,
+         18
+        ],
+        "$focus_id": "tool_star",
+        "$focus_override_up": "map_7_6",
+        "button_mappings": [
+         {
+          "from_button_id": "button.menu_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "pressed"
+         },
+         {
+          "from_button_id": "button.menu_ok",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "focused"
+         },
+         {
+          "from_button_id": "button.controller_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "global"
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "controls": [
+         {
+          "default": {
+           "type": "image",
+           "texture": "textures/minimap/bar_star",
+           "size": [
+            73,
+            18
+           ]
+          }
+         },
+         {
+          "hover": {
+           "type": "image",
+           "texture": "textures/minimap/bar_star_on",
+           "size": [
+            73,
+            18
+           ]
+          }
+         },
+         {
+          "pressed": {
+           "type": "image",
+           "texture": "textures/minimap/bar_star_down",
+           "size": [
+            73,
+            18
+           ]
+          }
+         },
+         {
+          "icon": {
+           "type": "panel",
+           "size": [
+            10,
+            10
+           ],
+           "layer": 3,
+           "anchor_from": "left_middle",
+           "anchor_to": "left_middle",
+           "offset": [
+            5,
+            0
+           ],
+           "controls": [
+            {
+             "image": {
+              "type": "image",
+              "texture": "textures/minimap/tool_star",
+              "size": [
+               10,
+               10
+              ]
+             }
+            }
+           ],
+           "bindings": [
+            {
+             "binding_name": "(not #gamepad_helper_visible)",
+             "binding_name_override": "#visible"
+            }
+           ]
+          }
+         },
+         {
+          "hint@common.gamepad_helper_x_14": {
+           "anchor_from": "left_middle",
+           "anchor_to": "left_middle",
+           "offset": [
+            2,
+            0
+           ],
+           "layer": 3,
+           "$gamepad_helper_layer": 3,
+           "$hide_description": true,
+           "$gamepad_helper_size": [
+            16,
+            16
+           ],
+           "$gamepad_helper_icon_size": [
+            16,
+            16
+           ]
+          }
+         },
+         {
+          "words": {
+           "type": "label",
+           "text": "Waypoints",
+           "localize": false,
+           "shadow": true,
+           "color": [
+            1,
+            1,
+            1
+           ],
+           "layer": 3,
+           "anchor_from": "left_middle",
+           "anchor_to": "left_middle",
+           "offset": [
+            19,
+            0
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "gap4": {
+        "type": "panel",
+        "size": [
+         3,
+         18
+        ]
+       }
+      },
+      {
+       "face@common.button": {
+        "collection_index": 95,
+        "size": [
+         73,
+         18
+        ],
+        "$focus_id": "tool_face",
+        "$focus_override_up": "map_9_6",
+        "button_mappings": [
+         {
+          "from_button_id": "button.menu_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "pressed"
+         },
+         {
+          "from_button_id": "button.menu_ok",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "focused"
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "controls": [
+         {
+          "default": {
+           "type": "image",
+           "texture": "textures/minimap/bar_face",
+           "size": [
+            73,
+            18
+           ]
+          }
+         },
+         {
+          "hover": {
+           "type": "image",
+           "texture": "textures/minimap/bar_face_on",
+           "size": [
+            73,
+            18
+           ]
+          }
+         },
+         {
+          "pressed": {
+           "type": "image",
+           "texture": "textures/minimap/bar_face_down",
+           "size": [
+            73,
+            18
+           ]
+          }
+         },
+         {
+          "icon": {
+           "type": "panel",
+           "size": [
+            10,
+            10
+           ],
+           "layer": 3,
+           "anchor_from": "left_middle",
+           "anchor_to": "left_middle",
+           "offset": [
+            5,
+            0
+           ],
+           "controls": [
+            {
+             "image": {
+              "type": "image",
+              "texture": "textures/minimap/tool_face",
+              "size": [
+               10,
+               10
+              ]
+             }
+            }
+           ]
+          }
+         },
+         {
+          "words": {
+           "type": "label",
+           "text": "#words",
+           "localize": false,
+           "shadow": true,
+           "color": [
+            1,
+            1,
+            1
+           ],
+           "layer": 3,
+           "anchor_from": "left_middle",
+           "anchor_to": "left_middle",
+           "offset": [
+            19,
+            0
+           ],
+           "bindings": [
+            {
+             "binding_name": "#form_button_text",
+             "binding_name_override": "#words",
+             "binding_type": "collection",
+             "binding_collection_name": "form_buttons"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "gap5": {
+        "type": "panel",
+        "size": [
+         3,
+         18
+        ]
+       }
+      },
+      {
+       "close@common.button": {
+        "collection_index": 96,
+        "size": [
+         52,
+         18
+        ],
+        "$focus_id": "tool_close",
+        "$focus_override_up": "map_12_6",
+        "button_mappings": [
+         {
+          "from_button_id": "button.menu_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "pressed"
+         },
+         {
+          "from_button_id": "button.menu_ok",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "focused"
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "controls": [
+         {
+          "default": {
+           "type": "image",
+           "texture": "textures/minimap/bar_close",
+           "size": [
+            52,
+            18
+           ]
+          }
+         },
+         {
+          "hover": {
+           "type": "image",
+           "texture": "textures/minimap/bar_close_on",
+           "size": [
+            52,
+            18
+           ]
+          }
+         },
+         {
+          "pressed": {
+           "type": "image",
+           "texture": "textures/minimap/bar_close_down",
+           "size": [
+            52,
+            18
+           ]
+          }
+         },
+         {
+          "icon": {
+           "type": "panel",
+           "size": [
+            10,
+            10
+           ],
+           "layer": 3,
+           "anchor_from": "left_middle",
+           "anchor_to": "left_middle",
+           "offset": [
+            5,
+            0
+           ],
+           "controls": [
+            {
+             "image": {
+              "type": "image",
+              "texture": "textures/minimap/tool_close",
+              "size": [
+               10,
+               10
+              ]
+             }
+            }
+           ],
+           "bindings": [
+            {
+             "binding_name": "(not #gamepad_helper_visible)",
+             "binding_name_override": "#visible"
+            }
+           ]
+          }
+         },
+         {
+          "hint@common.gamepad_helper_b_14": {
+           "anchor_from": "left_middle",
+           "anchor_to": "left_middle",
+           "offset": [
+            2,
+            0
+           ],
+           "layer": 3,
+           "$gamepad_helper_layer": 3,
+           "$hide_description": true,
+           "$gamepad_helper_size": [
+            16,
+            16
+           ],
+           "$gamepad_helper_icon_size": [
+            16,
+            16
+           ]
+          }
+         },
+         {
+          "words": {
+           "type": "label",
+           "text": "Close",
+           "localize": false,
+           "shadow": true,
+           "color": [
+            1,
+            1,
+            1
+           ],
+           "layer": 3,
+           "anchor_from": "left_middle",
+           "anchor_to": "left_middle",
+           "offset": [
+            19,
+            0
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "bedrock_map_sharp": {
+  "type": "panel",
+  "size": [
+   32,
+   32
+  ],
+  "anchor_from": "top_left",
+  "anchor_to": "top_left",
+  "controls": [
+   {
+    "under": {
+     "type": "label",
+     "localize": false,
+     "shadow": false,
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "font_scale_factor": 0.1,
+     "text_alignment": "left",
+     "layer": 1,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      -0.6,
+      -0.4
+     ],
+     "text": "#piece",
+     "bindings": [
+      {
+       "binding_name": "#form_button_text",
+       "binding_name_override": "#piece",
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons"
+      }
+     ]
+    }
+   },
+   {
+    "land": {
+     "type": "label",
+     "localize": false,
+     "shadow": false,
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "font_scale_factor": 0.1,
+     "text_alignment": "left",
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      -0.1,
+      -0.4
+     ],
+     "text": "#piece",
+     "bindings": [
+      {
+       "binding_name": "#form_button_text",
+       "binding_name_override": "#piece",
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "bedrock_map_light": {
+  "type": "panel",
+  "size": [
+   32,
+   32
+  ],
+  "anchor_from": "top_left",
+  "anchor_to": "top_left",
+  "controls": [
+   {
+    "under": {
+     "type": "label",
+     "localize": false,
+     "shadow": false,
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "font_scale_factor": 0.2,
+     "text_alignment": "left",
+     "layer": 1,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      -1.2,
+      -0.8
+     ],
+     "text": "#piece",
+     "bindings": [
+      {
+       "binding_name": "#form_button_text",
+       "binding_name_override": "#piece",
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons"
+      }
+     ]
+    }
+   },
+   {
+    "land": {
+     "type": "label",
+     "localize": false,
+     "shadow": false,
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "font_scale_factor": 0.2,
+     "text_alignment": "left",
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      -0.2,
+      -0.8
+     ],
+     "text": "#piece",
+     "bindings": [
+      {
+       "binding_name": "#form_button_text",
+       "binding_name_override": "#piece",
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "bedrock_map_cell": {
+  "type": "panel",
+  "size": [
+   32,
+   32
+  ],
+  "anchor_from": "top_left",
+  "anchor_to": "top_left",
+  "$id|default": "",
+  "$down|default": "",
+  "$first|default": 0,
+  "controls": [
+   {
+    "click@common.button": {
+     "size": [
+      32,
+      32
+     ],
+     "layer": 10,
+     "$focus_id": "$id",
+     "$focus_override_down": "$down",
+     "$button_focus_precedence": "$first",
+     "button_mappings": [
+      {
+       "from_button_id": "button.menu_select",
+       "to_button_id": "button.form_button_click",
+       "mapping_type": "pressed"
+      },
+      {
+       "from_button_id": "button.menu_ok",
+       "to_button_id": "button.form_button_click",
+       "mapping_type": "focused"
+      }
+     ],
+     "controls": [
+      {
+       "default": {
+        "type": "panel",
+        "size": [
+         32,
+         32
+        ]
+       }
+      },
+      {
+       "hover": {
+        "type": "image",
+        "texture": "textures/minimap/cell_on",
+        "size": [
+         32,
+         32
+        ]
+       }
+      },
+      {
+       "pressed": {
+        "type": "image",
+        "texture": "textures/minimap/cell_down",
+        "size": [
+         32,
+         32
+        ]
+       }
+      }
+     ],
+     "bindings": [
+      {
+       "binding_type": "collection_details",
+       "binding_collection_name": "form_buttons"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}
