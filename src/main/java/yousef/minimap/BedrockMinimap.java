@@ -124,10 +124,11 @@ public final class BedrockMinimap implements ModInitializer {
             .dropdown("Quality", old.quality().ordinal(), Arrays.stream(Quality.values()).map(quality -> quality.words).toArray(String[]::new))
             .dropdown("Shape", old.round() ? 1 : 0, "Square", "Circle")
             .toggle("Show my waypoints", old.points())
-            .toggle("Mob and player faces instead of dots (not on Low quality)", old.miniFaces())
+            .dropdown("Faces (not on Low quality)", old.miniFaces().ordinal(), Arrays.stream(Settings.MiniFaces.values()).map(faces -> faces.words).toArray(String[]::new))
             .validResultHandler(response -> {
                 Settings.Choice picked = new Settings.Choice(true, 1 << response.asDropdown(1), response.asDropdown(0) == 1,
-                    Quality.values()[response.asDropdown(2)], response.asDropdown(3) == 1, response.asToggle(4), old.mapSharp(), old.mapZoom(), old.faces(), response.asToggle(5));
+                    Quality.values()[response.asDropdown(2)], response.asDropdown(3) == 1, response.asToggle(4), old.mapSharp(), old.mapZoom(), old.faces(),
+                    Settings.MiniFaces.values()[response.asDropdown(5)]);
                 // Answers arrive on Geyser's thread
                 server.execute(() -> settings.set(id, picked));
             }).build());

@@ -12,11 +12,33 @@ import org.slf4j.Logger;
 /**
  * Each player's choices, saved with the world as "player-id on|off zoom left|right sharp|light|low round|square
  * points|nopoints", then for the world map "sharp|light zoom faces|nofaces", and last the
- * minimap's "heads|dots". Older versions saved fewer.
+ * minimap's "heads|players|dots". Older versions saved fewer.
  */
 final class Settings {
+    /** Who has a face on the minimap instead of a dot or a letter. */
+    enum MiniFaces {
+        OFF("Off", "dots"), PLAYERS("Players only", "players"), ALL("Players and mobs", "heads");
+
+        final String words;
+        private final String saved;
+
+        MiniFaces(String words, String saved) {
+            this.words = words;
+            this.saved = saved;
+        }
+
+        private static MiniFaces read(String saved) {
+            for (MiniFaces faces : values()) {
+                if (faces.saved.equals(saved)) {
+                    return faces;
+                }
+            }
+            return OFF;
+        }
+    }
+
     record Choice(boolean on, int zoom, boolean left, Quality quality, boolean round, boolean points, boolean mapSharp, int mapZoom, boolean faces,
-        boolean miniFaces) {
+        MiniFaces miniFaces) {
         Choice withOn(boolean on) {
             return new Choice(on, zoom, left, quality, round, points, mapSharp, mapZoom, faces, miniFaces);
         }
@@ -36,7 +58,7 @@ final class Settings {
         private String write() {
             return String.join(" ", on ? "on" : "off", Integer.toString(zoom), left ? "left" : "right", quality.saved,
                 round ? "round" : "square", points ? "points" : "nopoints", mapSharp ? "sharp" : "light", Integer.toString(mapZoom), faces ? "faces" : "nofaces",
-                miniFaces ? "heads" : "dots");
+                miniFaces.saved);
         }
 
         private static Choice read(String[] p) {
@@ -48,7 +70,7 @@ final class Settings {
             return new Choice(p[1].equals("on"), zoom, p.length > 3 && p[3].equals("left"), p.length < 5 ? Quality.HIGH : Quality.read(p[4]),
                 p.length > 5 && p[5].equals("round"), p.length < 7 || p[6].equals("points"), p.length < 8 || p[7].equals("sharp"),
                 p.length < 9 ? MapScreen.USUAL_ZOOM : Math.clamp(Integer.parseInt(p[8]), 0, MapScreen.ZOOMS - 1),
-                p.length > 9 && p[9].equals("faces"), p.length > 10 && p[10].equals("heads"));
+                p.length > 9 && p[9].equals("faces"), p.length > 10 ? MiniFaces.read(p[10]) : MiniFaces.OFF);
         }
     }
 
@@ -72,7 +94,7 @@ final class Settings {
     }
 
     private static Choice usual(Quality quality) {
-        return new Choice(true, 2, false, quality, false, true, true, MapScreen.USUAL_ZOOM, false, false);
+        return new Choice(true, 2, false, quality, false, true, true, MapScreen.USUAL_ZOOM, false, MiniFaces.OFF);
     }
 
     void set(UUID player, Choice choice) {

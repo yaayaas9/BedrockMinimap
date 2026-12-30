@@ -145,8 +145,8 @@ final class MapPainter {
         double scale = land.scale();
         Markers markers = new Markers(tiles, size, size, choice.quality());
         // The lowest quality has too few tiles for a face
-        boolean heads = choice.miniFaces() && choice.quality() != Quality.LOW;
-        creatures(tiles, choice.quality(), left, top, scale, player, heads ? markers : null);
+        Settings.MiniFaces who = choice.quality() == Quality.LOW ? Settings.MiniFaces.OFF : choice.miniFaces();
+        creatures(tiles, choice.quality(), left, top, scale, player, who == Settings.MiniFaces.ALL ? markers : null);
         if (choice.points()) {
             for (Waypoints.Point point : points) {
                 if (point.dimension().equals(MapScreen.dimension(player))) {
@@ -165,7 +165,7 @@ final class MapPainter {
             if (shows(player, other)) {
                 int x = (int) Math.floor((other.getX() - left) * scale);
                 int y = (int) Math.floor((other.getZ() - top) * scale);
-                Faces.Face face = heads ? faces.of(other.getGameProfile()) : null;
+                Faces.Face face = who != Settings.MiniFaces.OFF ? faces.of(other.getGameProfile()) : null;
                 if (face == null) {
                     markers.friend(x, y, other.getGameProfile().name());
                 } else {

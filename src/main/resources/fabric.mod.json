@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "bedrock-minimap",
-  "version": "0.18.1",
+  "version": "0.18.2",
   "name": "Bedrock Minimap",
   "description": "Draws a minimap and a world map for Bedrock players joining through Geyser. Needs the Bedrock Minimap resource pack.",
   "authors": [
