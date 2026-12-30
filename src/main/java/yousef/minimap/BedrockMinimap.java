@@ -55,6 +55,7 @@ public final class BedrockMinimap implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        BedrockPack.register(LOG);
         CommandRegistrationCallback.EVENT.register((dispatcher, registries, environment) -> {
             var zoom = Commands.literal("zoom");
             for (int blocks : new int[] {1, 2, 4}) {

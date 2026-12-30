@@ -7,8 +7,11 @@ Qualities: Low (31x31), Normal (61x61), Medium (82x82, meant for PS5) and High (
 ## Install
 
 1. Put the jar from [Releases](../../releases) into the server's `mods` folder, next to Fabric API and Geyser-Fabric.
-2. Put the `.mcpack` into `config/Geyser-Fabric/packs`.
-3. Restart the server.
+2. Restart the server.
+
+There is no `.mcpack` to install since 0.19.0: the resource pack for Bedrock players is inside the jar. If you update from an older version, you can delete `Bedrock_Minimap.mcpack` from `config/Geyser-Fabric/packs`.
+
+The older releases, up to 0.18.2, are still there. They need the `.mcpack` that comes with them.
 
 Made for Minecraft 26.4.1.
 
@@ -22,7 +25,7 @@ Made for Minecraft 26.4.1.
 
 Needs Java 25. Put a Geyser-Fabric jar into `libs`, then run `./gradlew build`. The mod ends up in `build/libs`.
 
-`pack` is the resource pack. To make the `.mcpack`, zip what is inside that folder. The scripts in `tools` generated it. They read Minecraft's own files and have fixed paths in them, so they need changing before they run anywhere else.
+`pack` is the resource pack, and the build puts it into the mod. The scripts in `tools` generated it. They read Minecraft's own files and have fixed paths in them, so they need changing before they run anywhere else.
 
 ## License
 

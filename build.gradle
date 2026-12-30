@@ -30,7 +30,17 @@ tasks.withType(JavaCompile).configureEach {
     options.compilerArgs << '-proc:none'
 }
 
+// The resource pack for Bedrock players goes inside the mod
+def bedrockPack = tasks.register('bedrockPack', Zip) {
+    from 'pack'
+    archiveFileName = 'Bedrock_Minimap.mcpack'
+    destinationDirectory = layout.buildDirectory.dir('pack')
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
 jar {
     from('LICENSE', 'NOTICE')
+    from bedrockPack
     into('META-INF/jars') { from 'libs/bedrock-hud-share-1.2.0.jar' }
 }
