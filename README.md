@@ -4,6 +4,12 @@ A minimap and a full world map with waypoints for Bedrock players on a Fabric se
 
 Qualities: Low (31x31), Normal (61x61), Medium (82x82, meant for PS5) and High (122x122).
 
+![The world map, with animals and fish on it](screenshots/world-map.png)
+
+| Square | Round |
+|---|---|
+| ![The square minimap](screenshots/minimap-square.png) | ![The round minimap](screenshots/minimap-round.png) |
+
 ## Install
 
 1. Put the jar from [Releases](../../releases) into the server's `mods` folder, next to Fabric API and Geyser-Fabric.
